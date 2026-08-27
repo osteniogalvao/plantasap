@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1050" viewBox="0 0 1000 1050">
+  <!-- OPÇÃO A: Uniforme. 10 spots, V=0.70m em toda a coluna esquerda
+       Scale 1m = 200px, offset 100px
+       x_px = 100 + x_m * 200
+       y_px = 100 + (3.36 - y_m) * 200
+
+       Cols: 0.55, 1.69, 2.83 → 210, 438, 666
+       Rows: 0.45, 1.15, 1.85, 2.55, 3.25 → 682, 542, 402, 262, 122
+       Center (1.69, 1.15) = (438, 542): REMOVED
+       Spot 10 at (0.55, 3.25) = (210, 122) — 11cm do topo -->
+
+  <style>
+    .wall { fill: #f5f5f0; stroke: #2c2c2c; stroke-width: 4; }
+    .dim-line { stroke: #888; stroke-width: 1; stroke-dasharray: 4 3; }
+    .dim-text { font-family: Arial, sans-serif; font-size: 16px; fill: #444; }
+    .spot { fill: #ffd633; stroke: #b8860b; stroke-width: 2; }
+    .spot-extra { fill: #ff8c42; stroke: #a14010; stroke-width: 2.5; }
+    .ghost { fill: none; stroke: #bbb; stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .ghost-text { font-family: Arial, sans-serif; font-size: 10px; fill: #999; text-anchor: middle; font-style: italic; }
+    .spot-num { font-family: Arial, sans-serif; font-size: 13px; fill: #1a1a1a; text-anchor: middle; font-weight: bold; }
+    .label { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .border-label { font-family: Arial, sans-serif; font-size: 13px; fill: #a05; font-weight: bold; }
+    .border-warn { font-family: Arial, sans-serif; font-size: 13px; fill: #d00; font-weight: bold; }
+    .spacing-label { font-family: Arial, sans-serif; font-size: 13px; fill: #c00; font-weight: bold; }
+    .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #111; }
+    .subtitle { font-family: Arial, sans-serif; font-size: 14px; fill: #555; }
+    .axis { stroke: #c33; stroke-width: 1; opacity: 0.5; }
+    .border-arrow { stroke: #a05; stroke-width: 1.2; opacity: 0.8; }
+    .border-arrow-warn { stroke: #d00; stroke-width: 1.8; }
+  </style>
+
+  <text x="500" y="38" text-anchor="middle" class="title">OPÇÃO A — Uniforme (10 spots)</text>
+  <text x="500" y="62" text-anchor="middle" class="subtitle">Espaçamento 1,14m (X) × 0,70m (Y) — coluna esquerda com 5 spots equidistantes  •  Spot 10 a 11cm do teto ⚠</text>
+
+  <polygon class="wall" points="100,772 756,772 756,312 320,312 320,100 100,100" />
+
+  <line class="dim-line" x1="70" y1="100" x2="70" y2="772" />
+  <text x="50" y="436" class="dim-text" transform="rotate(-90 50 436)" text-anchor="middle">Parede esquerda: 3,36 m</text>
+  <line class="dim-line" x1="100" y1="820" x2="756" y2="820" />
+  <text x="428" y="840" class="dim-text" text-anchor="middle">Parede inferior: 3,28 m</text>
+  <line class="dim-line" x1="786" y1="312" x2="786" y2="772" />
+  <text x="810" y="545" class="dim-text" transform="rotate(90 810 545)" text-anchor="middle">Parede direita: 2,30 m</text>
+  <line class="dim-line" x1="320" y1="282" x2="756" y2="282" />
+  <text x="538" y="272" class="dim-text" text-anchor="middle">Parede superior: 2,18 m</text>
+  <line class="dim-line" x1="100" y1="70" x2="320" y2="70" />
+  <text x="210" y="60" class="dim-text" text-anchor="middle">1,10 m</text>
+  <line class="dim-line" x1="350" y1="100" x2="350" y2="312" />
+  <text x="376" y="210" class="dim-text" text-anchor="middle">1,06 m</text>
+
+  <!-- SPOTS -->
+  <!-- Row 1 (y=0.45) -->
+  <circle class="spot" cx="210" cy="682" r="16"/><text x="210" y="687" class="spot-num">1</text>
+  <circle class="spot" cx="438" cy="682" r="16"/><text x="438" y="687" class="spot-num">2</text>
+  <circle class="spot" cx="666" cy="682" r="16"/><text x="666" y="687" class="spot-num">3</text>
+  <!-- Row 2 (y=1.15) NO CENTER -->
+  <circle class="spot" cx="210" cy="542" r="16"/><text x="210" y="547" class="spot-num">4</text>
+  <circle class="ghost" cx="438" cy="542" r="13"/><text x="438" y="572" class="ghost-text">(sem spot)</text>
+  <circle class="spot" cx="666" cy="542" r="16"/><text x="666" y="547" class="spot-num">5</text>
+  <!-- Row 3 (y=1.85) -->
+  <circle class="spot" cx="210" cy="402" r="16"/><text x="210" y="407" class="spot-num">6</text>
+  <circle class="spot" cx="438" cy="402" r="16"/><text x="438" y="407" class="spot-num">7</text>
+  <circle class="spot" cx="666" cy="402" r="16"/><text x="666" y="407" class="spot-num">8</text>
+  <!-- Recuo spots -->
+  <circle class="spot-extra" cx="210" cy="262" r="17"/><text x="210" y="267" class="spot-num">9</text>
+  <circle class="spot-extra" cx="210" cy="122" r="17"/><text x="210" y="127" class="spot-num">10</text>
+
+  <!-- BORDERS -->
+  <!-- Parede maior 55cm (THE constraint) -->
+  <line class="border-arrow" x1="100" y1="682" x2="210" y2="682" stroke-width="2"/>
+  <text x="155" y="672" class="border-label" text-anchor="middle">55cm ★</text>
+  <line class="border-arrow" x1="100" y1="542" x2="210" y2="542" stroke-width="2"/>
+  <text x="155" y="532" class="border-label" text-anchor="middle">55cm ★</text>
+  <!-- Other borders -->
+  <line class="border-arrow" x1="666" y1="682" x2="756" y2="682"/>
+  <text x="711" y="672" class="border-label" text-anchor="middle">45cm</text>
+  <line class="border-arrow" x1="210" y1="682" x2="210" y2="772"/>
+  <text x="183" y="735" class="border-label" text-anchor="middle">45cm</text>
+  <line class="border-arrow" x1="666" y1="312" x2="666" y2="402"/>
+  <text x="690" y="360" class="border-label" text-anchor="middle">45cm</text>
+  <line class="border-arrow" x1="438" y1="312" x2="438" y2="402"/>
+  <text x="462" y="360" class="border-label" text-anchor="middle">45cm</text>
+  <!-- Spot 10 to top of recuo (TIGHT 11cm) -->
+  <line class="border-arrow-warn" x1="210" y1="100" x2="210" y2="122"/>
+  <text x="245" y="113" class="border-warn" text-anchor="middle">11cm ⚠</text>
+
+  <!-- HORIZONTAL SPACINGS -->
+  <line class="axis" x1="210" y1="725" x2="438" y2="725"/>
+  <text x="324" y="743" class="spacing-label" text-anchor="middle">1,14 m</text>
+  <line class="axis" x1="438" y1="725" x2="666" y2="725"/>
+  <text x="552" y="743" class="spacing-label" text-anchor="middle">1,14 m</text>
+
+  <!-- VERTICAL SPACINGS (right side) -->
+  <line class="axis" x1="710" y1="682" x2="710" y2="542"/>
+  <text x="735" y="615" class="spacing-label" text-anchor="middle">0,70 m</text>
+  <line class="axis" x1="710" y1="542" x2="710" y2="402"/>
+  <text x="735" y="475" class="spacing-label" text-anchor="middle">0,70 m</text>
+
+  <!-- Left column vertical spacings (all 0.70m) -->
+  <line class="axis" x1="160" y1="402" x2="160" y2="262"/>
+  <text x="135" y="335" class="spacing-label" text-anchor="middle" transform="rotate(-90 135 335)">0,70 m</text>
+  <line class="axis" x1="160" y1="262" x2="160" y2="122"/>
+  <text x="135" y="195" class="spacing-label" text-anchor="middle" transform="rotate(-90 135 195)">0,70 m</text>
+
+  <g transform="translate(100, 920)">
+    <rect x="0" y="0" width="800" height="110" fill="#fafafa" stroke="#ccc" stroke-width="1" rx="4"/>
+    <text x="15" y="22" class="label" font-weight="bold">OPÇÃO A — Padrão de espaçamento perfeitamente uniforme</text>
+    <text x="15" y="44" class="border-label">55cm ★</text>
+    <text x="80" y="44" class="label">= parede maior (única regra fixa)  •  </text>
+    <text x="380" y="44" class="border-label">45cm</text>
+    <text x="425" y="44" class="label">= demais paredes  •  </text>
+    <text x="582" y="44" class="border-warn">11cm ⚠</text>
+    <text x="635" y="44" class="label">= folga apertada</text>
+    <text x="15" y="64" class="spacing-label">1,14 m / 0,70 m</text>
+    <text x="135" y="64" class="label">— espaçamento uniforme em cada direção; coluna esq. com 5 spots equidistantes</text>
+    <circle class="spot" cx="22" cy="86" r="9"/>
+    <text x="40" y="91" class="label">spots regulares</text>
+    <circle class="spot-extra" cx="180" cy="86" r="9"/>
+    <text x="198" y="91" class="label">spots do recuo (9 e 10)</text>
+    <circle class="ghost" cx="380" cy="86" r="8"/>
+    <text x="400" y="91" class="label">centro removido</text>
+  </g>
+</svg>

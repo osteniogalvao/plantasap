@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1000" viewBox="0 0 1100 1000">
+  <!-- Versão 12: TV e lustre alinhados com o centro da parede usável (y=549 = 2,245m do top)
+       Porta canto superior (y=100-300), usável y=300-798, centro y=549
+       Cama centrada em y=549, x=468-874, y=356-742
+       TV centro: (100, 549) — antes 480
+       Lustre: (487, 549) — antes (487, 449) — moveu pra baixo 100px
+       Spots redesenhados (6 total):
+       - Top row: 3 spots y=200, x=320/537/754 — H=1,085m
+       - Col esq: 3 spots x=220, y=384/549/714 — V=0,825m
+       Spot 5 alinhado horizontalmente com lustre e TV (mesma y) -->
+  <style>
+    .wall { fill: #f5f5f0; stroke: #2c2c2c; stroke-width: 4; }
+    .dim-line { stroke: #888; stroke-width: 1; stroke-dasharray: 4 3; }
+    .dim-text { font-family: Arial, sans-serif; font-size: 16px; fill: #444; }
+    .spot { fill: #ffd633; stroke: #b8860b; stroke-width: 2; }
+    .spot-num { font-family: Arial, sans-serif; font-size: 13px; fill: #1a1a1a; text-anchor: middle; font-weight: bold; }
+    .chandelier { fill: #e8d4ff; stroke: #6b3fa0; stroke-width: 2.5; }
+    .chandelier-label { font-family: Arial, sans-serif; font-size: 12px; fill: #4a2a78; font-weight: bold; text-anchor: middle; }
+    .tv { fill: #2a2a2a; stroke: #000; stroke-width: 1.5; }
+    .tv-label { font-family: Arial, sans-serif; font-size: 11px; fill: #fff; text-anchor: middle; font-weight: bold; }
+    .door { fill: none; stroke: #b04020; stroke-width: 3; }
+    .door-arc { fill: none; stroke: #b04020; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .door-label { font-family: Arial, sans-serif; font-size: 12px; fill: #b04020; font-weight: bold; }
+    .bed { fill: #f5e8d0; stroke: #8a7548; stroke-width: 1.5; opacity: 0.85; }
+    .headboard { fill: #8a7548; stroke: #5a4a28; stroke-width: 1.5; }
+    .bed-label { font-family: Arial, sans-serif; font-size: 13px; fill: #5a4a28; font-weight: bold; text-anchor: middle; }
+    .nightstand-top { fill: #c9b896; stroke: #8a7548; stroke-width: 1; opacity: 0.6; }
+    .nightstand-bot { fill: #e8c0c0; stroke: #a04040; stroke-width: 1; opacity: 0.6; }
+    .nightstand-label { font-family: Arial, sans-serif; font-size: 10px; fill: #5a4a28; font-weight: bold; text-anchor: middle; }
+    .label { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .border-label { font-family: Arial, sans-serif; font-size: 13px; fill: #a05; font-weight: bold; }
+    .spacing-label { font-family: Arial, sans-serif; font-size: 13px; fill: #c00; font-weight: bold; }
+    .title { font-family: Arial, sans-serif; font-size: 22px; font-weight: bold; fill: #111; }
+    .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #555; }
+    .axis { stroke: #c33; stroke-width: 1; opacity: 0.5; }
+    .axis-lustre { stroke: #0a7; stroke-width: 1; stroke-dasharray: 6 3; opacity: 0.5; }
+    .axis-h-lustre { stroke: #0a7; stroke-width: 1.2; stroke-dasharray: 6 3; opacity: 0.6; }
+  </style>
+
+  <text x="500" y="38" text-anchor="middle" class="title">Quarto — Versão 12 (TV + lustre no centro da parede usável)</text>
+  <text x="500" y="60" text-anchor="middle" class="subtitle">TV e lustre em y=2,245m (centro da usável 2,49m) • Cama centrada • 6 spots reorganizados</text>
+
+  <rect class="wall" x="100" y="100" width="774" height="698" />
+
+  <!-- Porta -->
+  <line class="door" x1="100" y1="100" x2="100" y2="300" />
+  <path class="door-arc" d="M 100 300 A 200 200 0 0 1 300 100" />
+  <text x="200" y="200" class="door-label" text-anchor="middle">porta</text>
+  <text x="200" y="218" class="door-label" text-anchor="middle" font-size="10">(1,00m)</text>
+
+  <!-- Eixo horizontal do centro da parede usável (passa por TV, lustre, centro da cama) -->
+  <line class="axis-h-lustre" x1="100" y1="549" x2="874" y2="549"/>
+  <text x="490" y="540" class="label" fill="#074" font-size="11" text-anchor="middle" font-style="italic">eixo: centro da parede usável (y=2,245m)</text>
+
+  <!-- Cama 1,93×2,03m centrada em y=549 -->
+  <rect class="bed" x="468" y="356" width="406" height="386" />
+  <rect class="headboard" x="854" y="356" width="20" height="386" />
+  <text x="671" y="555" class="bed-label">cama 1,93 × 2,03 m</text>
+
+  <!-- Criados-mudos com tamanhos reais -->
+  <rect class="nightstand-top" x="474" y="100" width="200" height="240" rx="3"/>
+  <text x="574" y="225" class="nightstand-label" font-size="12" font-weight="bold">criado superior</text>
+  <text x="574" y="243" class="nightstand-label">cabe até 1,28m</text>
+
+  <rect class="nightstand-bot" x="474" y="758" width="200" height="36" rx="3"/>
+  <text x="574" y="780" class="nightstand-label" font-weight="bold">só 28cm — não cabe!</text>
+
+  <!-- TV mudou para y=549 -->
+  <rect class="tv" x="100" y="499" width="22" height="100" />
+  <text x="111" y="555" class="tv-label" transform="rotate(-90 111 555)">TV</text>
+
+  <!-- Dimensões -->
+  <line class="dim-line" x1="100" y1="70" x2="874" y2="70" />
+  <text x="487" y="58" class="dim-text" text-anchor="middle">Parede superior: 3,87 m</text>
+  <line class="dim-line" x1="100" y1="828" x2="874" y2="828" />
+  <text x="487" y="848" class="dim-text" text-anchor="middle">Parede inferior: 3,87 m</text>
+  <line class="dim-line" x1="70" y1="100" x2="70" y2="798" />
+  <text x="50" y="449" class="dim-text" transform="rotate(-90 50 449)" text-anchor="middle">Parede esq: 3,49 m (porta 1m + usável 2,49m)</text>
+  <line class="dim-line" x1="904" y1="100" x2="904" y2="798" />
+  <text x="928" y="449" class="dim-text" transform="rotate(90 928 449)" text-anchor="middle">Parede direita: 3,49 m (cabeceira)</text>
+
+  <!-- Parede usável destaque -->
+  <line stroke="#b04020" stroke-width="3" x1="100" y1="300" x2="100" y2="798" opacity="0.4"/>
+  <line stroke="#b04020" stroke-width="0.8" x1="60" y1="300" x2="60" y2="798" stroke-dasharray="3 3"/>
+  <text x="40" y="549" class="dim-text" transform="rotate(-90 40 549)" text-anchor="middle" fill="#b04020" font-size="13">usável: 2,49 m</text>
+
+  <!-- Eixo vertical do lustre -->
+  <line class="axis-lustre" x1="487" y1="100" x2="487" y2="798"/>
+
+  <!-- Lustre na nova posição -->
+  <circle class="chandelier" cx="487" cy="549" r="22"/>
+  <text x="487" y="553" class="chandelier-label">LUSTRE</text>
+
+  <!-- 6 SPOTS -->
+  <circle class="spot" cx="320" cy="200" r="16"/><text x="320" y="205" class="spot-num">1</text>
+  <circle class="spot" cx="537" cy="200" r="16"/><text x="537" y="205" class="spot-num">2</text>
+  <circle class="spot" cx="754" cy="200" r="16"/><text x="754" y="205" class="spot-num">3</text>
+  <circle class="spot" cx="220" cy="384" r="16"/><text x="220" y="389" class="spot-num">4</text>
+  <circle class="spot" cx="220" cy="549" r="16"/><text x="220" y="554" class="spot-num">5</text>
+  <circle class="spot" cx="220" cy="714" r="16"/><text x="220" y="719" class="spot-num">6</text>
+
+  <!-- ESPAÇAMENTOS HORIZONTAIS TOP ROW -->
+  <line class="axis" x1="320" y1="169" x2="537" y2="169"/>
+  <text x="428" y="162" class="spacing-label" text-anchor="middle">1,085 m</text>
+  <line class="axis" x1="537" y1="169" x2="754" y2="169"/>
+  <text x="646" y="162" class="spacing-label" text-anchor="middle">1,085 m</text>
+
+  <!-- ESPAÇAMENTOS VERTICAIS COL ESQ -->
+  <line class="axis" x1="184" y1="384" x2="184" y2="549"/>
+  <text x="161" y="467" class="spacing-label" text-anchor="middle">0,825 m</text>
+  <line class="axis" x1="184" y1="549" x2="184" y2="714"/>
+  <text x="161" y="632" class="spacing-label" text-anchor="middle">0,825 m</text>
+
+  <!-- Cotas dos criados -->
+  <line stroke="#888" stroke-width="1" stroke-dasharray="3 2" x1="474" y1="356" x2="430" y2="356"/>
+  <line stroke="#888" stroke-width="1" stroke-dasharray="3 2" x1="474" y1="100" x2="430" y2="100"/>
+  <line stroke="#5a4a28" stroke-width="1.5" x1="430" y1="100" x2="430" y2="356"/>
+  <text x="412" y="228" class="dim-text" transform="rotate(-90 412 228)" text-anchor="middle" fill="#5a4a28" font-size="13">1,28 m</text>
+
+  <line stroke="#888" stroke-width="1" stroke-dasharray="3 2" x1="474" y1="742" x2="430" y2="742"/>
+  <line stroke="#888" stroke-width="1" stroke-dasharray="3 2" x1="474" y1="798" x2="430" y2="798"/>
+  <line stroke="#a04040" stroke-width="2" x1="430" y1="742" x2="430" y2="798"/>
+  <text x="395" y="770" class="dim-text" fill="#a04040" font-size="13" font-weight="bold">28 cm</text>
+
+  <!-- Bordas -->
+  <line stroke="#a05" stroke-width="1.2" opacity="0.8" x1="100" y1="714" x2="220" y2="714"/>
+  <text x="160" y="704" class="border-label" text-anchor="middle">60</text>
+  <line stroke="#a05" stroke-width="1.2" opacity="0.8" x1="220" y1="714" x2="220" y2="798"/>
+  <text x="243" y="757" class="border-label" text-anchor="middle">42</text>
+  <line stroke="#a05" stroke-width="1.2" opacity="0.8" x1="320" y1="100" x2="320" y2="200"/>
+  <text x="347" y="155" class="border-label" text-anchor="middle">50</text>
+  <line stroke="#a05" stroke-width="1.2" opacity="0.8" x1="754" y1="100" x2="754" y2="200"/>
+  <text x="727" y="155" class="border-label" text-anchor="middle">50</text>
+  <line stroke="#a05" stroke-width="1.2" opacity="0.8" x1="754" y1="200" x2="874" y2="200"/>
+  <text x="814" y="190" class="border-label" text-anchor="middle">60</text>
+
+  <g transform="translate(80, 870)">
+    <rect x="0" y="0" width="940" height="110" fill="#fafafa" stroke="#ccc" stroke-width="1" rx="4"/>
+    <text x="15" y="22" class="label" font-weight="bold">VERSÃO 12 — TV, lustre e centro da cama todos alinhados em y=2,245m (centro da parede usável)</text>
+    <text x="15" y="42" class="label">• Criado SUPERIOR (em frente da cama): cabe até 1,28m de profundidade (sobra muito espaço)</text>
+    <text x="15" y="60" class="label">• Criado INFERIOR: apenas 28cm — não cabe nada prático (mínimo de criado-mudo é ~30-40cm)</text>
+    <text x="15" y="78" class="label">• 6 spots: top row (3, H=1,085m) + col esquerda (3, V=0,825m) • Spot 5 alinhado com TV+lustre</text>
+    <text x="15" y="96" class="label">• Considere: cama mais curta (1,80m) liberaria mais espaço, ou inverter porta para inferior equilibra</text>
+  </g>
+</svg>
