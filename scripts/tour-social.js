@@ -97,12 +97,47 @@ function montarSocial(b) {
   for(let i=0;i<7;i++)relief([[-.642,-.186+i*.023],[-.44,.04+i*.019],[-.23,.119+i*.014],[.005,-.013+i*.016],[.15,-.14+i*.019]],0xb9aa92,.006);
   for(let i=0;i<5;i++)relief([[.16,.16-i*.02],[.28,.133-i*.021],[.41,-.003-i*.024],[.61,-.057-i*.025]],0xb5987e,.006);
 
-  const table=group(b.root,.81,0,2.37);
-  const tableTop=round(table,0,.735,0,.47,.47,.038,wood);
-  tableTop.scale.z=1.82;
-  for(const z of [-.36,.36]) {
-    const leg=round(table,0,.015,z,.119,.155,.722,wood); leg.scale.z=1.25;
+  // Mesa de jantar encostada na ilha (pedido de 07/12, referência com tampo
+  // colado na lateral da ilha). Tampo em Verde Guatemala a 75 cm, apoiado na
+  // meia parede da ilha e num pé painel na ponta livre. A ilha ocupa z 1,30–3,00;
+  // a borda do tampo dela fica em x 2,19 e a meia parede em x 2,44
+  // (cozinha em tour-view.js e ilha em tour-servico.js).
+  // Medidas da mesa são estudo: 1,80 × 0,90 m livres além do tampo da ilha.
+  function verdeGuatemala() {
+    const c=document.createElement('canvas');c.width=1024;c.height=512;
+    const g=c.getContext('2d');
+    let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    g.fillStyle='#183326';g.fillRect(0,0,1024,512);
+    for(let i=0;i<260;i++){
+      const tone=[[38,78,55],[22,48,35],[52,96,70],[14,34,25]][i%4];
+      g.fillStyle=`rgba(${tone},${.10+rnd()*.18})`;
+      g.beginPath();g.ellipse(rnd()*1024,rnd()*512,20+rnd()*120,8+rnd()*50,rnd()*3.14,0,6.29);g.fill();
+    }
+    function vein(width,alpha,color){
+      let x=rnd()*1024,y=rnd()*512,a=-.5+rnd()*.5;
+      g.strokeStyle=`rgba(${color},${alpha})`;g.lineWidth=width;g.lineCap='round';
+      g.beginPath();g.moveTo(x,y);
+      for(let s=0;s<60;s++){a+=(rnd()-.5)*.55;x+=Math.cos(a)*18;y+=Math.sin(a)*18;g.lineTo(x,y);}
+      g.stroke();
+    }
+    g.filter='blur(6px)';
+    for(let i=0;i<14;i++)vein(8+rnd()*10,.10+rnd()*.10,'120,170,135');
+    g.filter='blur(1.2px)';
+    for(let i=0;i<14;i++)vein(1.5+rnd()*2,.30+rnd()*.25,'214,228,214');
+    g.filter='none';
+    for(let i=0;i<6;i++)vein(.8+rnd(),.45,'240,245,236');
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+    return t;
   }
+  const guatemala=mat(0xffffff,{roughness:.18,metalness:.02,map:verdeGuatemala()});
+  guatemala.name='Verde Guatemala';
+  const islandWall=2.44, islandEdge=2.19, freeLength=1.80, tableWidth=.90, tableZ=2.15;
+  const tableLength=islandWall-islandEdge+freeLength, tableEnd=islandEdge-freeLength;
+  const table=group(b.root,(islandWall+tableEnd)/2,0,tableZ);
+  modelo.box(table,-tableLength/2,.72,-tableWidth/2,tableLength,.03,tableWidth,guatemala)
+    .name='Mesa de jantar · tampo Verde Guatemala';
+  modelo.box(table,-tableLength/2+.05,0,-.39,.03,.72,.78,guatemala)
+    .name='Mesa de jantar · pé painel Verde Guatemala';
   function chair(x,z,angle) {
     const seat=group(table,x,0,z);
     seat.rotation.y=angle;
@@ -114,8 +149,11 @@ function montarSocial(b) {
     for(const dx of [-.162,.162]) round(seat,dx,.472,.159,.017,.020,.25,wood);
     cushion(seat,0,.65,.167,.39,.174,.066,.022,chairFabric);
   }
-  chair(0,.995,0); chair(0,-.995,Math.PI);
-  for(const z of [-.352,.352]) {chair(-.57,z,-Math.PI/2);chair(.57,z,Math.PI/2);}
+  // Três cadeiras por lado no trecho livre, nenhuma sob o tampo da ilha.
+  for(let i=0;i<3;i++){
+    const x=tableEnd+freeLength*(i+.5)/3-(islandWall+tableEnd)/2;
+    chair(x,.64,0);chair(x,-.64,Math.PI);
+  }
   return sala.ready.then(()=>{
     for(const j of modelo.joints) {
       const room = j.name.startsWith('Rack')?'estar':
