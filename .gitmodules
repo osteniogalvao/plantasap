@@ -1,0 +1,3 @@
+[submodule ".ferramentas/cutlist-mcp"]
+	path = .ferramentas/cutlist-mcp
+	url = https://github.com/Galvez92/cutlist-mcp.git

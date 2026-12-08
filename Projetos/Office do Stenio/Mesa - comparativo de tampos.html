@@ -1,0 +1,420 @@
+﻿<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesa do office · comparar tampos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#302b24;background:#f6f3ec;font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px clamp(14px,3vw,40px) 44px}h1{font-weight:600;letter-spacing:-.04em;line-height:1.12;font-size:clamp(27px,4vw,46px);margin:8px 0}h2{font-size:1.2rem}p{margin:6px 0 14px}a{color:#625039}#view{width:100%;height:clamp(300px,53vh,600px);display:block;touch-action:none;border:1px solid #cec4b5;background:#e8e3d9;border-radius:7px}:root{--scene:#e8e3d9}.controls,.sizes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.sizes a,button{display:inline-block;padding:7px 13px;border:1px solid #a99e8f;background:#fffdf8;border-radius:4px;color:#302b24;font:inherit;text-decoration:none;cursor:pointer}.sizes a[aria-current="true"]{background:#335348;color:white}.controls label{display:flex;align-items:center;gap:6px}.meta{font-variant-numeric:tabular-nums;font-weight:600}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #178676}small{color:#655c52}nav{margin-top:20px}
+</style></head><body><main>
+<h1>Tampos de 1,80 e 2,00 m</h1>
+<p>Parede de 3,00 m · mesa centralizada · abertura horizontal anunciada dos pés de 1,55 m.</p>
+<div class="sizes" aria-label="Largura do tampo"><a id="curto" href="?tampo=1800">1,80 m</a><a id="longo" href="?tampo=2000">2,00 m</a></div>
+<label>Hipótese para os 155 cm do anúncio
+<select id="referencia"><option value="interno">Vão livre entre os pés</option><option value="eixos">Centro a centro</option><option value="externo">De fora a fora</option></select></label>
+<p class="meta" id="medidas"></p>
+<canvas id="view" aria-label="Estudo da mesa, armários e base elétrica em 3D"></canvas><p id="aviso-3d" hidden role="status"></p>
+<div class="controls"><button id="abrir">Abrir gavetas</button><button id="portas" aria-pressed="false">Abrir portas dos armários</button><button id="tecnica" aria-pressed="false">Corte lateral dos pés</button><button data-vista="frente">Frente</button><button data-vista="perspectiva">Perspectiva</button><label>Altura simulada <input type="range" id="altura" min="700" max="950" step="1" value="700"><output id="altura-v">700 mm</output></label></div>
+<small>Arraste para girar. O controle de altura ilustra a passagem do tampo pelo armário. O curso real depende da base do anúncio.</small>
+<h2>Como o tampo encaixa nos armários</h2>
+<p id="encaixe"></p><p>As prateleiras têm 19,2 cm de largura. Uma porta com puxador passante cobre cada conjunto de prateleiras e pé. O vão da cadeira é medido entre as duas laterais de MDF, com as portas fechadas.</p>
+<h2>O que a medida do anúncio permite calcular</h2>
+<p>Para comparar as hipóteses, o desenho reserva 8 cm de largura para cada pé, 2 cm de folga do lado da cadeira e 1,8 cm para a lateral do armário. A lateral acompanha a posição do pé para aproveitar a largura livre. A base real, incluindo o motor e as fixações das dobradiças, pode exigir outro espaço.</p>
+<p>Os 70 cm de altura são a referência de projeto. A Papago das imagens começa a 72 cm sem tampo e chegaria a 73,8 cm com MDF de 18 mm. O encaixe vertical e o tamanho de tampo aceito dependem da base escolhida.</p>
+<nav><a href="Mesa - montagem interativa.html">Montagem peça por peça da revisão anterior M</a></nav>
+</main><script src="viewer/three.min.js"></script><script src="viewer/OrbitControls.js"></script><script>
+const DATA={"revisao": "07/12/2026 M · proposta para orçamento", "amostra": "data:image/jpeg;base64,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", "pecas": [{"grupo": "Mesa central", "peca": "Tampo móvel entre as alas fixas", "qtd": 1, "c": 1770, "l": 695, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 C2 L1 L2", "obs": "Face superior mínima a 700 mm do piso acabado. Folgas de estudo de 5 mm nas laterais e à frente do corpo dos armários. Conferir base e afastamentos.", "veio": "Em C (primeira medida)", "codigo": 1, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Tampo do gaveteiro", "qtd": 2, "c": 700, "l": 400, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 C2 L1", "obs": "Fita na frente e nas duas laterais.", "veio": "Em C (primeira medida)", "codigo": 2, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Lateral do gaveteiro", "qtd": 4, "c": 682, "l": 700, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Veio vertical. Fita na borda frontal.", "veio": "Em C (primeira medida)", "codigo": 3, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Base do gaveteiro", "qtd": 2, "c": 697, "l": 364, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "", "obs": "Recuo frontal de 3 mm em relação à caixa. Face inferior a 80 mm do piso. Conferir niveladores e apoio.", "veio": "Em C (primeira medida)", "codigo": 4, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Rodapé recuado", "qtd": 2, "c": 364, "l": 80, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "", "obs": "Recuado 50 mm da frente.", "veio": "Em C (primeira medida)", "codigo": 5, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Piso do nicho", "qtd": 2, "c": 660, "l": 364, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "L1", "obs": "Nicho aberto com 179 mm livres. Recuar a borda frontal 20 mm para a entrada dos dedos.", "veio": "Em C (primeira medida)", "codigo": 6, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Fundo do gaveteiro", "qtd": 2, "c": 584, "l": 364, "mat": "MDF Duratex Thera 6 mm · face decorativa e verso a confirmar", "fitas": "", "obs": "ZC1. Entre as laterais, com fixadores internos fora do curso das gavetas. Face decorativa para o nicho.", "veio": "Em C (primeira medida)", "codigo": 7, "espessura": 6}, {"grupo": "Gavetas (4)", "peca": "Frente da gaveta", "qtd": 4, "c": 394, "l": 202, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 C2 L1 L2", "obs": "Frentes retas iguais. Fita nas quatro bordas, com quinas suavizadas. Pega no topo das quatro frentes. Acesso pelo nicho nas superiores e pela faixa entre gavetas nas inferiores.", "veio": "Em C (primeira medida)", "codigo": 8, "espessura": 18}, {"grupo": "Gavetas (4)", "peca": "Caixa: lateral", "qtd": 8, "c": 500, "l": 131, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "UniHide Slow de 500 mm. Acabamento na borda superior. Conferir posição do fundo e do engate.", "veio": "Em C (primeira medida)", "codigo": 9, "espessura": 18}, {"grupo": "Gavetas (4)", "peca": "Caixa: frente interna", "qtd": 4, "c": 315, "l": 131, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Entre as laterais. Vão interno nominal de 315 mm pela fórmula N − 49 para N = 364 mm.", "veio": "Em C (primeira medida)", "codigo": 10, "espessura": 18}, {"grupo": "Gavetas (4)", "peca": "Caixa: traseira rebaixada", "qtd": 4, "c": 315, "l": 113, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Altura de orçamento. Apoiada sobre o fundo. Validar a posição dos ganchos e a altura no par fornecido.", "veio": "Em C (primeira medida)", "codigo": 11, "espessura": 18}, {"grupo": "Gavetas (4)", "peca": "Caixa: fundo", "qtd": 4, "c": 489, "l": 329, "mat": "MDF Duratex Thera 6 mm · face decorativa e verso a confirmar", "fitas": "", "obs": "Medidas de orçamento com 7 mm de entrada nas laterais e na frente interna. Alinha atrás, sob a traseira. Validar encaixe e folga.", "veio": "Em C (primeira medida)", "codigo": 12, "espessura": 6}, {"grupo": "Gaveteiros (2)", "peca": "Friso horizontal sob o piso do nicho", "qtd": 2, "c": 364, "l": 50, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Face decorativa para cima, 18 mm abaixo do piso acabado do nicho. Início 3 mm atrás das costas da frente fechada. Sobreposição de 33 mm sob o piso.", "veio": "Em C (primeira medida)", "codigo": 13, "espessura": 18}, {"grupo": "Gaveteiros (2)", "peca": "Friso recuado acima da gaveta inferior", "qtd": 2, "c": 364, "l": 44, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Face vertical entre as laterais, 20 mm atrás das costas das frentes. Entre as cotas 256 e 300 mm. Folga nominal de 9 mm acima da caixa inferior. Conferir ferragens e pega na amostra.", "veio": "Em C (primeira medida)", "codigo": 14, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Divisória entre prateleiras e pé", "qtd": 2, "c": 620, "l": 700, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 L1", "obs": "Separa as prateleiras do pé atrás da porta comum. Vai do topo do rodapé ao topo do armário. Prever fixação à caixa e às travessas.", "veio": "Em C (primeira medida)", "codigo": 15, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Base e duas prateleiras", "qtd": 6, "c": 192, "l": 400, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Três por lado. Veio paralelo à frente.", "veio": "Em C (primeira medida)", "codigo": 16, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Travessa do compartimento técnico", "qtd": 4, "c": 120, "l": 60, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "", "obs": "Uma frontal e uma traseira por lado. Posição de estudo, fora da coluna desenhada.", "veio": "Em C (primeira medida)", "codigo": 18, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Fundo dos nichos de prateleiras", "qtd": 2, "c": 584, "l": 192, "mat": "MDF Duratex Thera 6 mm · face decorativa e verso a confirmar", "fitas": "", "obs": "Fechamento traseiro só das prateleiras. Face decorativa para dentro dos nichos.", "veio": "Em C (primeira medida)", "codigo": 19, "espessura": 6}, {"grupo": "Armários laterais (2)", "peca": "Porta única das prateleiras e do pé", "qtd": 2, "c": 568, "l": 342, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 C2 L1 L2", "obs": "Puxador passante na borda superior com fita e quinas suavizadas. Puxar pelo lado do gaveteiro. Giro espelhado, dobradiças no lado da cadeira.", "veio": "Em C (primeira medida)", "codigo": 20, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Lateral interna sob o quadro móvel", "qtd": 2, "c": 635, "l": 700, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 L1", "obs": "Recebe os calços da porta única, abaixo de 635 mm. Conferir o volume das ferragens junto à sapata, às travessas e ao quadro móvel.", "veio": "Em C (primeira medida)", "codigo": 21, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Tampo fixo do armário", "qtd": 2, "c": 192, "l": 700, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Fecha as prateleiras em toda a profundidade. Face superior a 700 mm.", "veio": "Em C (primeira medida)", "codigo": 22, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Rodapé recuado sob a porta", "qtd": 2, "c": 330, "l": 80, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "", "obs": "Frente a 50 mm do plano dianteiro da caixa, sob a porta e entre laterais. Fixação desmontável junto às laterais, fora da sapata.", "veio": "Em C (primeira medida)", "codigo": 23, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Testeira fixa acima da porta", "qtd": 2, "c": 342, "l": 30, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1 C2 L1 L2", "obs": "Fixar à frente da ala fixa e da divisória. Borda inferior a 668 mm. Conferir a fixação da ponta sobre o canal técnico.", "veio": "Em C (primeira medida)", "codigo": 24, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Friso da pega no lado das prateleiras", "qtd": 2, "c": 192, "l": 50, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Face decorativa voltada para a frente. Fecha o fundo da pega a 20 mm das costas da porta. Fixação à caixa.", "veio": "Em C (primeira medida)", "codigo": 25, "espessura": 18}, {"grupo": "Armários laterais (2)", "peca": "Friso da pega no lado do pé", "qtd": 2, "c": 120, "l": 50, "mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "fitas": "C1", "obs": "Continuação do friso além da divisória. Fixar à marcenaria fixa e conferir afastamentos do quadro móvel.", "veio": "Em C (primeira medida)", "codigo": 26, "espessura": 18}], "ferragens": [{"item": "FGVTN TN Click Slow Easy reta completa · 51MX15TN1200B10", "qtd": 4, "un": "conj.", "preco": null, "url": "https://www.fgvtn.com.br/site/novopdf/Dobradica_TN_Click_Sloweasy.pdf", "obs": "Proposta para cotação. Duas por folha de 568 × 342 × 18 mm. Calço 0 mm e K de 5 mm para recobrimento de 15 mm. Confirmar peso e posição dos calços.", "categoria": "Montagem"}, {"item": "Fixações das testeiras e dos frisos das portas", "qtd": 2, "un": "conj.", "preco": null, "url": "", "obs": "Um conjunto por armário. Considerar a testeira e os dois segmentos de friso. Usar os pontos da marcenaria fixa.", "categoria": "Montagem"}, {"item": "Uniões dos dois armários e fixação dos fundos dos nichos", "qtd": 2, "un": "conj.", "preco": null, "url": "", "obs": "Cotar por módulo as fixações da base, prateleiras, tampa, travessas e fundo e a união com a lateral do gaveteiro. Verificar interferência com as gavetas.", "categoria": "Montagem"}, {"item": "Corrediça oculta FGVTN UniHide Slowmotion 500 mm · 54OC1812500TSX0", "qtd": 4, "un": "par", "preco": 76.88, "url": "https://www.ferragensfloresta.com.br/corredica-invisivel-50cm-com-amortecedor-extracao-total-40kg-fgv-tn/p?idsku=11734", "obs": "Ferragens Floresta, Pix. Extração total, amortecimento, 40 kg por par. Cada par inclui um engate direito e um esquerdo.", "categoria": "Corrediças"}, {"item": "Base elétrica Elevate Ultra, dois motores", "qtd": 1, "un": "un", "preco": 3490.0, "url": "https://lojaelevate.com.br/produto/mesa-elevate-ultra-com-regulagem-de-altura/", "obs": "Candidata. Exigir limite inferior efetivo de 700 mm no topo acabado. Confirmar calibração, comportamento no reset e pontos de fixação no tampo de 1770 × 695 mm.", "categoria": "Base candidata"}, {"item": "Minifix Ø15 completo", "qtd": 24, "un": "conj.", "preco": null, "url": "", "obs": "Estimativa de 12 conjuntos por gaveteiro para tampo, base e piso do nicho.", "categoria": "Montagem"}, {"item": "Cavilha 8 × 30 mm", "qtd": 24, "un": "un", "preco": null, "url": "", "obs": "Estimativa de 12 por gaveteiro para as uniões com minifix.", "categoria": "Montagem"}, {"item": "Parafuso de união da caixa da gaveta, 3,5 × 40 mm", "qtd": 32, "un": "un", "preco": null, "url": "", "obs": "Oito por caixa na proposta. Compatibilizar a posição com os canais do fundo e a ferragem.", "categoria": "Montagem"}, {"item": "Parafuso de fixação da frente decorativa", "qtd": 16, "un": "un", "preco": null, "url": "", "obs": "Quatro por gaveta, pelo interior, em duas camadas de 18 mm. Conferir comprimento útil.", "categoria": "Montagem"}, {"item": "Parafusos para corrediças e engates", "qtd": null, "un": "un", "preco": null, "url": "", "obs": "Conferir o conteúdo de quatro pares e os pontos de fixação da versão entregue. Cotar somente o complemento.", "categoria": "Montagem"}, {"item": "Fixadores internos de fundo de 6 mm", "qtd": null, "un": "un", "preco": null, "url": "", "obs": "Dois fundos de gaveteiro, entre as laterais. Incluir os parafusos dos suportes e definir quantidade fora do curso das gavetas.", "categoria": "Montagem"}, {"item": "Fixações do fundo sob a traseira da gaveta", "qtd": null, "un": "un", "preco": null, "url": "", "obs": "Para quatro fundos de 6 mm. Escolher com o montador após conferir o rebaixo, os ganchos e o trajeto da corrediça.", "categoria": "Montagem"}, {"item": "Fixações dos frisos superiores e intermediários", "qtd": 8, "un": "pontos", "preco": null, "url": "", "obs": "Dois pontos por friso como estimativa. Cotar fixação sob o piso do nicho e entre laterais no meio do módulo. Conferir posição dos trilhos.", "categoria": "Montagem"}, {"item": "Fixadores dos rodapés", "qtd": null, "un": "un", "preco": null, "url": "", "obs": "Dois rodapés de gaveteiro e dois de armário. Prever fixação desmontável nos armários para acesso às sapatas; dimensionar com as ferragens reais.", "categoria": "Montagem"}, {"item": "Sapata niveladora para gaveteiro", "qtd": 8, "un": "un", "preco": null, "url": "", "obs": "Quatro por módulo como estimativa. Compatibilizar altura de montagem e rodapé de 80 mm.", "categoria": "Montagem"}, {"item": "Fixação do tampo à base elétrica", "qtd": null, "un": "conj.", "preco": null, "url": "", "obs": "Verificar parafusos fornecidos e comprimentos para a espessura aprovada pela Elevate.", "categoria": "Montagem"}, {"item": "Fita de borda do padrão escolhido 0,4 × 22 mm", "qtd": 37.328, "un": "m", "preco": null, "url": "", "obs": "Metragem líquida para cotar aplicação na central. Confirmar cor e eventual perda de serviço.", "categoria": "Serviço"}, {"item": "Serviço de corte e usinagem na GMAD RV", "qtd": 1, "un": "orçamento", "preco": null, "url": "", "obs": "Cotar cortes, canais dos fundos das gavetas e operações compatíveis com a máquina. Ferragens e peças de amostra orientam a usinagem.", "categoria": "Serviço"}], "chapas": [{"mat": "MDF Duratex Thera 18 mm 2F · padrão a definir", "qtd": 2, "preco": 695.9, "obs": "Tampo, gaveteiros, caixas e dois armários laterais. Confirmar o mapa na central."}, {"mat": "MDF Duratex Thera 6 mm · face decorativa e verso a confirmar", "qtd": 1, "preco": 413.9, "obs": "Dois fundos de gaveteiro, quatro de gaveta e dois de nichos. Confirmar face e padrão."}], "fita_m": 37.328, "precos": {"corredicas": 307.52, "base": 3490.0, "subtotal": 3797.52}, "fontes": {"catalogo_fgv": "https://www.fgvtn.com.br/site/novopdf/Corredica_Unihide_slow.pdf", "bula_fgv": "https://www.fgvtn.com.br/site/novopdf/Instru%C3%A7%C3%A3o_de_montagem_Corredica_Oculta_UniHide_Slow_set_2024.pdf", "dobradica": "https://www.fgvtn.com.br/site/novopdf/Dobradica_TN_Click_Sloweasy.pdf", "base": "https://lojaelevate.com.br/produto/mesa-elevate-ultra-com-regulagem-de-altura/"}, "geo": {"armario": {"altura": 700, "profundidade": 700, "nicho": 192, "prateleira_p": 400, "tecnico": 120, "junta_painel": 2, "base_z": 80, "prateleiras_z": [272, 477], "rodape_recuo": 50, "travessa_h": 60, "travessa_z": 555, "altura_lateral_interna": 635, "porta_base": 80, "porta_inicio": 3, "porta_fim": 345, "testeira_topo": 698, "testeira_h": 30, "pega_vao": 20, "pega_recuo": 20, "pega_friso_h": 50, "porta_topo": 648}, "inicio_tampo": 615, "recuo_tampo": 5, "vao": 364, "gap": 3, "frente_h": 202, "frente_w": 394, "nicho_z": 503, "abertura_friso": 20, "vao_entre_frentes": 19, "friso_l": 50, "friso_meio_h": 44, "caixa_ext": 351, "caixa_int": 315, "caixa_c": 500, "caixa_h": 131, "esp": 18, "avanco": 485, "fundo_c": 489, "fundo_l": 329, "z_fundo": 12, "traseira_h": 113}};
+const params = new URLSearchParams(location.search);
+const largura = params.get("tampo")==="2000"?2000:1800;
+const G=DATA.geo;
+const referencia = document.getElementById("referencia");
+referencia.value = ["externo","eixos"].includes(params.get("medida")) ? params.get("medida") : "interno";
+const pe = 80, folga = 20, abertura = 1550;
+const ateFaceExterna = { interno: 2 * pe, eixos: pe, externo: 0 };
+G.largura_base = abertura + ateFaceExterna[referencia.value];
+G.largura_sapata = pe;
+const limiteInternoPe = (3000 - G.largura_base) / 2 + pe;
+const conjuntoLateral = limiteInternoPe + folga + G.esp;
+const vaoCadeira = 3000 - 2 * conjuntoLateral;
+G.inicio_tampo=(3000-largura)/2;
+G.armario.ala_fixa=G.inicio_tampo-400-5;
+G.armario.tecnico = conjuntoLateral - 400 - G.armario.nicho - 2 * G.esp;
+G.armario.porta_fim=G.armario.nicho+G.esp+G.armario.tecnico+G.esp-3;
+G.armario.topo_prateleiras=664;
+G.armario.recuo_tampa=40;
+document.getElementById(largura===1800?"curto":"longo").setAttribute("aria-current","true");
+for (const link of document.querySelectorAll(".sizes a")) link.href += "&medida=" + referencia.value;
+referencia.onchange = () => {
+  params.set("medida", referencia.value);
+  location.search = params.toString();
+};
+const cm = mm => (mm / 10).toLocaleString("pt-BR") + " cm";
+document.getElementById("medidas").textContent = "Vão da cadeira de " + cm(vaoCadeira) + " · cada lado ocupa " + cm(conjuntoLateral) + " (gaveteiro de 40 cm + armário de " + cm(conjuntoLateral - 400) + ")";
+document.getElementById("encaixe").textContent="Na revisão M, as alas fixas deixam 1780 mm entre si. Nesta alternativa, cada ala termina "+((largura+10-1780)/2)+" mm antes e o vão passa a "+(largura+10)+" mm, incluindo 5 mm de estudo de cada lado. O topo do tampo, os gaveteiros e as alas fixas ficam alinhados a 700 mm.";
+function materiaisMesa(renderer, scene, amostraUrl) {
+  const amostra = new THREE.TextureLoader().load(amostraUrl);
+  amostra.encoding = THREE.sRGBEncoding;
+  amostra.wrapS = amostra.wrapT = THREE.MirroredRepeatWrapping;
+  amostra.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  function madeira(eixo) {
+    const material = new THREE.MeshStandardMaterial({ map: amostra, roughness: 0.78 });
+    material.userData.veio = eixo;
+    return material;
+  }
+  const M = {
+    woodH: madeira("x"),
+    woodV: madeira("y"),
+    woodProf: madeira("z"),
+    metal: new THREE.MeshStandardMaterial({ color: 0x9aa0a6, metalness: 0.7, roughness: 0.35 }),
+    frame: new THREE.MeshStandardMaterial({ color: 0x3a3c3f, metalness: 0.5, roughness: 0.45 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0xcfc7b8, roughness: 0.95 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0xece7de, roughness: 1 }),
+  };
+
+  // Projeção da amostra em escala visual constante; cada peça orienta o veio pelo seu comprimento.
+  function orientarVeio(geometria, eixo, centro) {
+    const { position, normal, uv } = geometria.attributes;
+    const eixos = ["x", "y", "z"];
+    const ponto = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let i = 0; i < position.count; i++) {
+      n.fromBufferAttribute(normal, i);
+      ponto.fromBufferAttribute(position, i).add(centro);
+      const perpendicular = eixos.reduce((a,b) => Math.abs(n[a]) >= Math.abs(n[b]) ? a : b);
+      const plano = eixos.filter(c => c !== perpendicular);
+      const u = plano.includes(eixo) ? eixo : plano[0];
+      const v = plano.find(c => c !== u);
+      uv.setXY(i, ponto[u] / 0.9, ponto[v] / (0.9 * 370 / 590));
+    }
+  }
+
+  // Coordenadas do projeto (mm): X para a direita, Y para dentro (frente = 0), Z para cima.
+  function box(x0, x1, y0, y1, z0, z1, mat, parent = scene) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) / 1000, (z1 - z0) / 1000, (y1 - y0) / 1000), mat);
+    m.position.set((x0 + x1) / 2000, (z0 + z1) / 2000, -(y0 + y1) / 2000);
+    if (mat.userData.veio) orientarVeio(m.geometry, mat.userData.veio, m.position);
+    m.castShadow = m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  return { M, box };
+}
+
+function construirMesa(scene, M, box, G) {
+  function madeira(codigo, ...args) {
+    const mesh = box(...args);
+    mesh.userData.peca = codigo;
+    return mesh;
+  }
+  const drawers = [];
+  function gaveteiro(x0) {
+    madeira(3, x0, x0 + 18, 0, 700, 0, 682, M.woodV);
+    madeira(3, x0 + 382, x0 + 400, 0, 700, 0, 682, M.woodV);
+    madeira(2, x0, x0 + 400, 0, 700, 682, 700, M.woodProf);
+    madeira(4, x0 + 18, x0 + 382, G.gap, 700, 80, 98, M.woodProf);
+    madeira(5, x0 + 18, x0 + 382, 50, 68, 0, 80, M.woodH);
+    madeira(6, x0 + 18, x0 + 382, G.abertura_friso, 680, G.nicho_z - G.esp, G.nicho_z, M.woodProf);
+    madeira(7, x0 + 18, x0 + 382, 688, 694, 98, 682, M.woodV);
+    const baseSuperior = G.nicho_z - G.frente_h;
+    const baseInferior = baseSuperior - G.vao_entre_frentes - G.frente_h;
+    const pisoNicho = G.nicho_z - G.esp;
+    madeira(13, x0 + G.esp, x0 + 400 - G.esp, G.gap, G.gap + G.friso_l, pisoNicho - G.esp, pisoNicho, M.woodH);
+    const topoFriso = baseSuperior - 1;
+    madeira(14, x0 + G.esp, x0 + 400 - G.esp, G.abertura_friso, G.abertura_friso + G.esp, topoFriso - G.friso_meio_h, topoFriso, M.woodH);
+    for (const baseFrente of [baseSuperior, baseInferior]) {
+      // A corrediça inferior começa acima da base fixa. A frente desce até o rodapé.
+      const zb = baseFrente === baseInferior ? 98 + G.gap : baseSuperior;
+      const g = new THREE.Group(), trilhoIntermediario = new THREE.Group();
+      scene.add(g, trilhoIntermediario);
+      const xi = x0 + (400 - G.caixa_ext) / 2, xf = xi + G.caixa_ext;
+      // 27 mm da base do perfil à face inferior do fundo na vista frontal da FGVTN.
+      const zFundo = zb + 27, zc = zFundo - G.z_fundo;
+      const topo = zc + G.caixa_h;
+      const xFrente = x0 + (400 - G.frente_w) / 2;
+      madeira(8, xFrente, xFrente + G.frente_w, -G.esp, 0, baseFrente, baseFrente + G.frente_h, M.woodH, g);
+      madeira(9, xi, xi + G.esp, 0, G.caixa_c, zc, topo, M.woodProf, g);
+      madeira(9, xf - G.esp, xf, 0, G.caixa_c, zc, topo, M.woodProf, g);
+      madeira(10, xi + G.esp, xf - G.esp, 0, G.esp, zc, topo, M.woodH, g);
+      madeira(11, xi + G.esp, xf - G.esp, G.caixa_c - G.esp, G.caixa_c, topo - G.traseira_h, topo, M.woodH, g);
+      const xFundo = x0 + (400 - G.fundo_l) / 2;
+      madeira(12, xFundo, xFundo + G.fundo_l, G.caixa_c - G.fundo_c, G.caixa_c, zFundo, zFundo + 6, M.woodProf, g);
+      // Perfis simplificados em três estágios; o perfil fixo inferior fica acima da base de MDF.
+      for (const direita of [false, true]) {
+        const perfil = (u, v, y0, y1, z0, z1, mat, parent) => {
+          const a = direita ? x0 + 400 - v : x0 + u;
+          const b = direita ? x0 + 400 - u : x0 + v;
+          const mesh = box(a, b, y0, y1, zb + z0, zb + z1, mat, parent);
+          mesh.userData.trilho = [x0, baseFrente, direita].join("/");
+          return mesh;
+        };
+        perfil(18, 20, 4, 355, 0, 37, M.metal, scene);
+        perfil(20, 52, 4, 355, 0, 5, M.metal, scene);
+        perfil(26, 48, 14, G.caixa_c, 5, 10, M.metal, trilhoIntermediario);
+        perfil(45, 57, G.esp, G.caixa_c - 4, 10, 27, M.metal, g);
+        perfil(57, 80, G.esp, G.esp + 30, 12, 26, M.frame, g);
+      }
+      drawers.push({ g, trilhoIntermediario, open: 0, target: 0 });
+    }
+  }
+  gaveteiro(0);
+  gaveteiro(2600);
+
+  const facesDeInspecao = new THREE.Group();
+  const portas = [];
+  scene.add(facesDeInspecao);
+  function armario(espelhado) {
+    const a = G.armario, esp = G.esp;
+    const inicioTecnico = a.nicho + esp, fimTecnico = inicioTecnico + a.tecnico;
+    function painel(codigo, inicio, fim, frente, fundo, baixo, alto, material, grupo) {
+      const x0 = espelhado ? 2600 - fim : 400 + inicio;
+      const x1 = espelhado ? 2600 - inicio : 400 + fim;
+      return madeira(codigo, x0, x1, frente, fundo, baixo, alto, material, grupo);
+    }
+    painel(23, 0, fimTecnico, a.rodape_recuo, a.rodape_recuo + esp, 0, a.base_z, M.woodH);
+    const topoPrateleiras = a.topo_prateleiras ?? a.altura;
+    painel(15, a.nicho, inicioTecnico, 0, a.profundidade, a.base_z, topoPrateleiras, M.woodV);
+    painel(21, fimTecnico, fimTecnico + esp, 0, a.profundidade, 0, a.altura_lateral_interna, M.woodV, facesDeInspecao);
+    const tampa = topoPrateleiras - esp;
+    for (const z of [a.base_z, ...a.prateleiras_z]) {
+      painel(16, 0, a.nicho, 0, a.prateleira_p, z, z + esp, M.woodH);
+    }
+    painel(22, 0, a.nicho, a.recuo_tampa ?? 0, a.profundidade, tampa, topoPrateleiras, M.woodH);
+    if (a.ala_fixa) {
+      // Capa da ala apoiada em duas réguas, acima do fechamento rebaixado das prateleiras.
+      for (const x of [0, Math.min(a.ala_fixa, a.nicho) - esp]) {
+        painel(0, x, x + esp, a.recuo_tampa, a.profundidade, topoPrateleiras, a.altura - esp, M.woodProf);
+      }
+      painel(0, 0, a.ala_fixa, 0, a.profundidade, a.altura - esp, a.altura, M.woodH);
+    }
+    painel(19, 0, a.nicho, a.prateleira_p, a.prateleira_p + 6, a.base_z + esp, tampa, M.woodV);
+    for (const y of [esp + 2, a.profundidade - 2 * esp - 2]) {
+      painel(18, inicioTecnico, fimTecnico, y, y + esp, a.travessa_z, a.travessa_z + a.travessa_h, M.woodH);
+    }
+    const j = a.junta_painel;
+    const baixoTesteira = a.testeira_topo - a.testeira_h;
+    painel(24, a.porta_inicio, a.porta_fim, -esp, 0, baixoTesteira, a.testeira_topo, M.woodH);
+    const yFriso = a.pega_recuo - j, zFriso = a.porta_topo - esp;
+    for (const [inicio, fim] of [[0, a.nicho], [inicioTecnico, fimTecnico]]) {
+      painel(inicio === 0 ? 25 : 26, inicio, fim, yFriso, yFriso + esp, zFriso, zFriso + a.pega_friso_h, M.woodH);
+    }
+    const folha = painel(20, a.porta_inicio, a.porta_fim, -esp - j, -j, a.porta_base, a.porta_topo, M.woodV);
+    const eixo = new THREE.Group();
+    eixo.position.set((espelhado ? 2600 - a.porta_fim : 400 + a.porta_fim) / 1000, 0, (esp + j) / 1000);
+    scene.add(eixo);
+    eixo.attach(folha);
+    portas.push({ eixo, folha, sentido: espelhado ? -1 : 1, abertura: 0, alvo: 0 });
+  }
+  armario(false);
+  armario(true);
+  let mesa = null;
+  function buildMesa(h) {
+    if (mesa) {
+      mesa.traverse(obj => { if (obj.isMesh) obj.geometry.dispose(); });
+      scene.remove(mesa);
+    }
+    mesa = new THREE.Group(); scene.add(mesa);
+    madeira(1, G.inicio_tampo, 3000 - G.inicio_tampo, G.recuo_tampo, 700, h - 18, h, M.woodH, mesa);
+    const topoQuadro = h - 18;
+    // As seções das colunas, sapatas e apoios são envelopes ilustrativos.
+    // Toda a estrutura elétrica é ilustrada 30 mm mais ao fundo para liberar o rodapé.
+    const baseEletrica = new THREE.Group();
+    baseEletrica.userData.baseEletrica = true;
+    mesa.add(baseEletrica);
+    baseEletrica.position.z = -0.030;
+    const inicioBase = (3000 - (G.largura_base ?? 1750)) / 2;
+    box(inicioBase, 3000 - inicioBase, 320, 380, topoQuadro - 30, topoQuadro, M.frame, baseEletrica);
+    for (const X of [inicioBase + 40, 3000 - inicioBase - 40]) {
+      box(X - 40, X + 40, 62.5, 637.5, topoQuadro - 30, topoQuadro, M.frame, baseEletrica);
+      const meiaSapata = (G.largura_sapata ?? 70) / 2;
+      box(X - meiaSapata, X + meiaSapata, 50, 650, 0, 30, M.frame, baseEletrica);
+      box(X - 40, X + 40, 315, 385, 30, 560, M.frame, baseEletrica);
+      box(X - 32, X + 32, 320, 380, 560, topoQuadro - 30, M.metal, baseEletrica);
+    }
+  }
+  return { drawers, portas, facesDeInspecao, buildMesa };
+}
+
+function iniciarVista() {
+  const canvas = document.getElementById("view");
+  let renderer;
+  try {
+    if (typeof THREE === "undefined" || !THREE.OrbitControls) throw new Error("viewer");
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  } catch {
+    const aviso = document.getElementById("aviso-3d");
+    aviso.textContent = "O 3D precisa dos arquivos da pasta viewer e de um navegador com WebGL. A lista de peças e os valores estão disponíveis abaixo.";
+    aviso.hidden = false;
+    canvas.style.display = "none";
+    document.querySelectorAll(".controls button, .controls input").forEach(el => el.disabled = true);
+    return;
+  }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.target.set(1.5, 0.45, -0.35);
+  controls.maxPolarAngle = Math.PI * 0.49;
+
+  function sceneColor() {
+    scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--scene").trim());
+  }
+  sceneColor();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sceneColor);
+
+  scene.add(new THREE.HemisphereLight(0xfff7ea, 0xbcb3a4, 0.95));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.55);
+  sun.position.set(2.2, 3.2, 2.6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5 });
+  sun.target.position.set(1.5, 0, -0.35);
+  scene.add(sun, sun.target);
+
+  const { M, box } = materiaisMesa(renderer, scene, DATA.amostra);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), M.floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(1.5, 0, -1); floor.receiveShadow = true; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(8, 3), M.wall);
+  wall.position.set(1.5, 1.5, -0.72); wall.receiveShadow = true; scene.add(wall);
+
+  const { drawers, portas, facesDeInspecao, buildMesa } = construirMesa(scene, M, box, G);
+  const tecnica = document.getElementById("tecnica");
+  tecnica.addEventListener("click", () => {
+    facesDeInspecao.visible = !facesDeInspecao.visible;
+    tecnica.setAttribute("aria-pressed", String(!facesDeInspecao.visible));
+    tecnica.textContent = facesDeInspecao.visible ? "Corte lateral dos pés" : "Restaurar laterais na vista";
+  });
+
+  const altura = document.getElementById("altura");
+  altura.addEventListener("input", () => {
+    buildMesa(+altura.value);
+    document.getElementById("altura-v").textContent = `${altura.value} mm`;
+  });
+  buildMesa(+altura.value);
+
+  const botaoPortas = document.getElementById("portas");
+  function atualizarPortas() {
+    const abertas = portas.every(p => p.alvo === 1);
+    botaoPortas.textContent = abertas ? "Fechar portas dos armários" : "Abrir portas dos armários";
+    botaoPortas.setAttribute("aria-pressed", String(abertas));
+  }
+  botaoPortas.addEventListener("click", () => {
+    const alvo = portas.some(p => p.alvo === 0) ? 1 : 0;
+    portas.forEach(p => p.alvo = alvo);
+    atualizarPortas();
+  });
+
+  const botaoAbrir = document.getElementById("abrir");
+  function atualizarBotao() {
+    botaoAbrir.textContent = drawers.every(d => d.target === 1) ? "Fechar gavetas" : "Abrir gavetas";
+  }
+  botaoAbrir.addEventListener("click", () => {
+    const abrir = drawers.some(d => d.target === 0);
+    drawers.forEach(d => d.target = abrir ? 1 : 0);
+    atualizarBotao();
+  });
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let down = null;
+  canvas.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+  canvas.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(scene.children, true)[0];
+    const porta = hit && portas.find(p => p.folha === hit.object);
+    if (porta) {
+      porta.alvo = 1 - porta.alvo;
+      atualizarPortas();
+    }
+    const d = hit && drawers.find(d => d.g === hit.object.parent);
+    if (d) {
+      d.target = d.target ? 0 : 1;
+      atualizarBotao();
+    }
+  });
+
+  const vistas = {
+    perspectiva: [[3.25, 1.5, 3.0], [1.5, 0.52, -0.08]],
+    frente: [[1.5, 0.75, 3.4], [1.5, 0.5, -0.35]],
+    lado: [[4.6, 0.8, -0.35], [2.8, 0.4, -0.35]],
+  };
+  let detalheAtivo = false;
+  function enquadrarDetalhe() {
+    camera.zoom = Math.min(1, camera.aspect / 0.95);
+    camera.updateProjectionMatrix();
+  }
+  function vista(nome) {
+    detalheAtivo = nome === "pega" || nome === "armario";
+    if (nome === "armario") {
+      camera.position.set(0.53, 0.66, 1.45);
+      controls.target.set(0.56, 0.34, -0.12); controls.update();
+      enquadrarDetalhe();
+      return;
+    }
+    if (nome === "pega") {
+      drawers.forEach(d => d.target = 0); atualizarBotao();
+      camera.position.set(3.08, 0.67, 0.80);
+      controls.target.set(2.8, 0.32, 0); controls.update();
+      enquadrarDetalhe();
+      return;
+    }
+    const [p, t] = vistas[nome];
+    camera.position.set(...p); controls.target.set(...t); controls.update();
+    enquadrar();
+  }
+  document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click", () => vista(b.dataset.vista)));
+  vista(location.hash === "#pega" ? "pega" : "perspectiva");
+
+  function enquadrar() {
+    // Inclui o tampo elevado e a posição aberta de todas as frentes em cada vista.
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    let limite = 0;
+    for (const x of [0, 3]) {
+      for (const y of [0, 0.7]) {
+        for (const z of [-0.7, G.esp / 1000 + G.avanco / 1000]) {
+          const p = new THREE.Vector3(x, y, z).project(camera);
+          limite = Math.max(limite, Math.abs(p.x), Math.abs(p.y));
+        }
+      }
+    }
+    for (const x of [0.403, 2.597]) {
+      for (const z of [-0.7, 0]) {
+        const p = new THREE.Vector3(x, 1.268, z).project(camera);
+        limite = Math.max(limite, Math.abs(p.x), Math.abs(p.y));
+      }
+    }
+    camera.zoom = 0.91 / limite;
+    camera.updateProjectionMatrix();
+  }
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    if (detalheAtivo) enquadrarDetalhe();
+    else enquadrar();
+  }
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const curso = G.avanco / 1000;
+  (function loop() {
+    for (const p of portas) {
+      p.abertura += (p.alvo - p.abertura) * (reduzir ? 1 : 0.1);
+      p.eixo.rotation.y = p.sentido * p.abertura * Math.PI / 2;
+    }
+    for (const d of drawers) {
+      d.open += reduzir ? d.target - d.open : (d.target - d.open) * 0.08;
+      d.g.position.z = d.open * curso;
+      d.trilhoIntermediario.position.z = d.g.position.z / 2;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+}
+iniciarVista();
+
+</script></body></html>

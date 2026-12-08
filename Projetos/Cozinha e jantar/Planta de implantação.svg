@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 746" role="img" aria-labelledby="title desc">
+  <title id="title">Cristaleira, café e torre quente em planta</title>
+  <desc id="desc">Medidas em centímetros. O vão da porta precede os módulos de 94, 120 e 135 cm. O canal livre atrás do café mede 11 cm. A parede avança no início da torre.</desc>
+  <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#8a5b42" stroke-opacity=".6"/></pattern></defs>
+  <style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#292a25}.title{font:34px Georgia,serif}.label{font-size:19px;font-weight:600}.dim{font-size:16px}.minor{font-size:15px}.line{stroke:#514f43;stroke-width:1.5;fill:none}.outline{stroke:#595449;stroke-width:2}</style>
+  <rect width="1100" height="746" fill="#faf8f2"/>
+  <text x="32" y="53" class="title">Cristaleira, café e torre quente</text>
+  <text x="34" y="84" class="dim">Vista de cima · medidas em centímetros · frente dos móveis voltada para baixo</text>
+  <!-- Escala 2 px/cm. Face da parede antiga em y=205, nova face em y=227. -->
+  <g class="line"><path d="M238 149H936 M238 141v17 M426 141v17 M666 141v17 M936 141v17"/></g>
+  <g class="label" text-anchor="middle"><text x="332" y="136">94</text><text x="546" y="136">120</text><text x="801" y="136">135</text></g>
+  <path d="M238 184H936V227H666V205H238Z" fill="#d3cfc4" class="outline"/>
+  <rect x="238" y="205" width="428" height="22" fill="#d6e8e4"/>
+  <rect x="230" y="211.6" width="212" height="7.2" fill="#655244"/>
+  <path d="M58 205H238" stroke="#9b978b" stroke-dasharray="6 5"/>
+  <text x="54" y="257" class="dim">Vão da porta</text>
+  <text x="54" y="281" class="minor">Folha recolhida</text>
+  <path class="line" d="M168 277l62-60"/>
+  <rect x="238" y="227" width="188" height="136" fill="#d0b79d" class="outline"/>
+  <rect x="238" y="219.8" width="3.6" height="143.2" fill="#68472f"/>
+  <rect x="426" y="227" width="240" height="136" fill="#eae2d3" class="outline"/>
+  <rect x="426" y="227" width="240" height="80" fill="#d5bfab" fill-opacity=".6" stroke="#706352" stroke-dasharray="5 4"/>
+  <rect x="666" y="227" width="134" height="136" fill="#c4b29f" class="outline"/>
+  <rect x="800" y="227" width="136" height="136" fill="#e0d4c4" class="outline"/>
+  <rect x="666" y="227" width="32" height="136" fill="url(#hatch)" stroke="#94634b" stroke-dasharray="6 4"/>
+  <g text-anchor="middle"><text x="332" y="306" class="label">Cristaleira</text><text x="332" y="333" class="dim">94 × 68</text><text x="546" y="272" class="dim">Prateleiras · 40</text><text x="546" y="329" class="label">Café</text><text x="546" y="350" class="dim">120 × 68</text><text x="741" y="290" class="label">Eletros</text><text x="741" y="316" class="dim">67 × 68</text><text x="868" y="290" class="label">Armário</text><text x="868" y="316" class="dim">68 × 68</text></g>
+  <path d="M604 216h35l18-45" class="line"/><text x="504" y="172" class="minor">Vão livre de 11</text>
+  <path d="M683 360v51h25" class="line"/><text x="717" y="417" class="minor">Viga acima · 16 na frente × 20 de queda*</text>
+  <path d="M214 363H952" stroke="#386254" stroke-width="3"/>
+  <path d="M668 228V360" stroke="#64432c" stroke-width="3.6"/>
+  <path d="M668 357l-18 28h-38" class="line"/><text x="604" y="390" text-anchor="end" class="minor">Lateral única da torre e do café</text>
+  <text x="238" y="417" class="dim">Frente alinhada · 79 cm da parede do café</text>
+  <text x="34" y="472" class="dim">A bancada fica a 89,5 cm do piso. A porta aberta alcança 8 cm atrás do café no detalhe de 01/12.</text>
+  <text x="34" y="505" class="minor">* Orientação da viga em estudo. Hachura indica o encontro com a torre. A divisão 67 + 68 adapta a R02 à parede de 135.</text>
+  <text x="34" y="559" class="label">Detalhe ampliado · encontro da lateral esquerda com a porta</text>
+  <path d="M64 603H500" stroke="#514f43" stroke-width="4"/>
+  <rect x="82" y="636" width="394" height="36" fill="#655244"/>
+  <rect x="220" y="677" width="18" height="56" fill="#986846"/>
+  <rect x="238" y="713" width="262" height="13" fill="#d0b79d"/>
+  <text x="84" y="594" class="minor">Parede</text>
+  <text x="103" y="659" style="fill:white;font-size:16px">Folha de correr</text>
+  <path d="M248 677h66l18 17" class="line"/>
+  <text x="343" y="700" class="minor">Borda da lateral</text>
+  <text x="545" y="622" class="dim">Avanço atrás do corpo no estudo: 36 mm.</text>
+  <text x="545" y="654" class="dim">Na bandeira superior, o avanço passa a 16 mm.</text>
+  <text x="545" y="688" class="dim">Folga provisória de 4 mm junto à saliência da porta.</text>
+  <text x="545" y="719" class="minor">Conferir o percurso com a ferragem instalada antes do corte.</text>
+</svg>

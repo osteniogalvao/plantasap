@@ -1,0 +1,80 @@
+﻿Código;Módulo;Peça;Quantidade;Comprimento (mm);Largura (mm);Chapa no projeto;Fita de borda no projeto
+P01;B1 Vestidos longos (640);Lateral;2;1980;532;18 branco;1× comp.
+P02;B1 Vestidos longos (640);Base e tampo;2;604;532;18 branco;1× comp.
+P03;B1 Vestidos longos (640);Fundo;1;1976;636;6 branco;—
+P04;B1 Vestidos longos (640);Prateleira de sapatos (a 240 da base do módulo);1;604;512;18 branco;1× comp.
+P05;B2 Gavetas + cabide (1000);Lateral;2;1980;532;18 branco;1× comp.
+P06;B2 Gavetas + cabide (1000);Base e tampo;2;964;532;18 branco;1× comp.
+P07;B2 Gavetas + cabide (1000);Fundo;1;1976;996;6 branco;—
+P08;B2 Gavetas + cabide (1000);Tampo do gaveteiro (a 860 da base do módulo);1;964;532;18 branco;1× comp.
+P09;B2 Gavetas + cabide (1000);Frente de gaveta 24 · vão de pega de 25 mm embaixo;2;997;215;18 branco;2× comp. + 2× larg.
+P10;B2 Gavetas + cabide (1000);Frente de gaveta 19 · vão de pega de 25 mm embaixo;2;997;165;18 branco;2× comp. + 2× larg.
+P11;B2 Gavetas + cabide (1000);Gaveta 24 · lateral da caixa;4;500;170;15 branco;1× comp.
+P12;B2 Gavetas + cabide (1000);Gaveta 24 · frente/traseira da caixa;4;908;170;15 branco;1× comp.
+P13;B2 Gavetas + cabide (1000);Gaveta 24 · fundo da caixa (15 mm, reforçado, parafusado por baixo);2;938;500;15 branco;—
+P14;B2 Gavetas + cabide (1000);Gaveta 19 · lateral da caixa;4;500;125;15 branco;1× comp.
+P15;B2 Gavetas + cabide (1000);Gaveta 19 · frente/traseira da caixa;4;908;125;15 branco;1× comp.
+P16;B2 Gavetas + cabide (1000);Gaveta 19 · fundo da caixa (15 mm, reforçado, parafusado por baixo);2;938;500;15 branco;—
+P17;B3 Gavetas + cabide (970);Lateral;2;1980;532;18 branco;1× comp.
+P18;B3 Gavetas + cabide (970);Base e tampo;2;934;532;18 branco;1× comp.
+P19;B3 Gavetas + cabide (970);Fundo;1;1976;966;6 branco;—
+P20;B3 Gavetas + cabide (970);Tampo do gaveteiro (a 860 da base do módulo);1;934;532;18 branco;1× comp.
+P21;B3 Gavetas + cabide (970);Frente de gaveta 24 · vão de pega de 25 mm embaixo;2;967;215;18 branco;2× comp. + 2× larg.
+P22;B3 Gavetas + cabide (970);Frente de gaveta 19 · vão de pega de 25 mm embaixo;2;967;165;18 branco;2× comp. + 2× larg.
+P23;B3 Gavetas + cabide (970);Gaveta 24 · lateral da caixa;4;500;170;15 branco;1× comp.
+P24;B3 Gavetas + cabide (970);Gaveta 24 · frente/traseira da caixa;4;878;170;15 branco;1× comp.
+P25;B3 Gavetas + cabide (970);Gaveta 24 · fundo da caixa (15 mm, reforçado, parafusado por baixo);2;908;500;15 branco;—
+P26;B3 Gavetas + cabide (970);Gaveta 19 · lateral da caixa;4;500;125;15 branco;1× comp.
+P27;B3 Gavetas + cabide (970);Gaveta 19 · frente/traseira da caixa;4;878;125;15 branco;1× comp.
+P28;B3 Gavetas + cabide (970);Gaveta 19 · fundo da caixa (15 mm, reforçado, parafusado por baixo);2;908;500;15 branco;—
+P29;Maleiro B1 (640);Lateral;2;410;532;18 branco;1× comp.
+P30;Maleiro B1 (640);Base e tampo;2;604;532;18 branco;1× comp.
+P31;Maleiro B1 (640);Fundo;1;636;406;6 branco;—
+P32;Maleiro B2 (1000);Lateral;2;410;532;18 branco;1× comp.
+P33;Maleiro B2 (1000);Base e tampo;2;964;532;18 branco;1× comp.
+P34;Maleiro B2 (1000);Fundo;1;996;406;6 branco;—
+P35;Maleiro B3 (970);Lateral;2;410;532;18 branco;1× comp.
+P36;Maleiro B3 (970);Base e tampo;2;934;532;18 branco;1× comp.
+P37;Maleiro B3 (970);Fundo;1;966;406;6 branco;—
+P38;A1 Penteadeira (900);Coluna de gavetas · lateral (530 de altura, sobre a rodabase: 70 a 600);2;530;332;18 branco;1× comp.
+P39;A1 Penteadeira (900);Coluna de gavetas · base;1;314;332;18 branco;1× comp.
+P40;A1 Penteadeira (900);Caixa da gaveta rasa · base (600 a 618, sobre a coluna);1;900;332;18 branco;1× comp. + 1× larg.
+P41;A1 Penteadeira (900);Caixa da gaveta rasa · lateral (618 a 740);2;122;332;18 branco;1× comp.
+P42;A1 Penteadeira (900);Caixa da gaveta rasa · fundo em pé (618 a 740, apoio do vidro atrás);1;864;122;18 branco;1× comp.
+P43;A1 Penteadeira (900);Quadro de apoio do vidro · sarrafo frente/fundo (deitado, 722 a 740);2;864;22;18 branco;1× comp.
+P44;A1 Penteadeira (900);Quadro de apoio do vidro · sarrafo lateral (deitado, 722 a 740);2;270;22;18 branco;1× comp.
+P45;A1 Penteadeira (900);Frente gaveta rasa (cobre a borda do vidro) · vão de pega de 25 mm embaixo;1;897;125;18 branco;2× comp. + 2× larg.
+P46;A1 Penteadeira (900);Frente gaveta da coluna · vão de pega de 25 mm embaixo;3;347;152;18 branco;2× comp. + 2× larg.
+P47;A1 Penteadeira (900);Gaveta rasa · lateral da caixa;2;300;70;15 branco;1× comp.
+P48;A1 Penteadeira (900);Gaveta rasa · frente/traseira da caixa;2;808;70;15 branco;1× comp.
+P49;A1 Penteadeira (900);Gaveta rasa · fundo da caixa;1;838;300;6 branco;—
+P50;A1 Penteadeira (900);Gaveta da coluna · lateral da caixa;6;300;125;15 branco;1× comp.
+P51;A1 Penteadeira (900);Gaveta da coluna · frente/traseira da caixa;6;258;125;15 branco;1× comp.
+P52;A1 Penteadeira (900);Gaveta da coluna · fundo da caixa;3;300;288;6 branco;—
+P53;A2 Sapatos, acessórios e prateleiras (830);Lateral;2;1980;332;18 branco;1× comp.
+P54;A2 Sapatos, acessórios e prateleiras (830);Base e tampo;2;794;332;18 branco;1× comp.
+P55;A2 Sapatos, acessórios e prateleiras (830);Fundo;1;1976;826;6 branco;—
+P56;A2 Sapatos, acessórios e prateleiras (830);Prateleira de sapatos (a 260, 460 e 660);3;794;312;18 branco;1× comp.
+P57;A2 Sapatos, acessórios e prateleiras (830);Prateleira da gaveta de acessórios (a 860 e 1000);2;794;332;18 branco;1× comp.
+P58;A2 Sapatos, acessórios e prateleiras (830);Prateleira de bolsas/perfumes (a 1321 e 1642 · 3 vãos livres de ~303);2;794;312;18 branco;1× comp.
+P59;A2 Sapatos, acessórios e prateleiras (830);Tamponamento da lateral aparente (lado da penteadeira) · de 752 a 2050 do chão, 2 mm acima do vidro · fundo 350, alinhado com as frentes · parafusado por dentro do A2;1;1298;350;18 branco;2× comp. + 2× larg.
+P60;A2 Sapatos, acessórios e prateleiras (830);Frente gaveta de acessórios · vão de pega de 25 mm embaixo;1;827;115;18 branco;2× comp. + 2× larg.
+P61;A2 Sapatos, acessórios e prateleiras (830);Gaveta de acessórios (8 cm úteis por dentro) · lateral da caixa;2;300;86;15 branco;1× comp.
+P62;A2 Sapatos, acessórios e prateleiras (830);Gaveta de acessórios (8 cm úteis por dentro) · frente/traseira da caixa;2;738;86;15 branco;1× comp.
+P63;A2 Sapatos, acessórios e prateleiras (830);Gaveta de acessórios (8 cm úteis por dentro) · fundo da caixa;1;768;300;6 branco;—
+P64;Maleiro A1 (900) · fundo 242, aberto, na frente da viga;Lateral (lado do fundo do closet);1;410;242;18 branco;1× comp.
+P65;Maleiro A1 (900) · fundo 242, aberto, na frente da viga;Lateral de fechamento (lado da porta) até a parede · PEÇA EM L: recorte 90 (fundo) × 235 (altura) no canto de cima/trás, feito pela Corte Cloud (usinagem) · fita só na frente de 410;1;410;333;18 branco;1× comp.
+P66;Maleiro A1 (900) · fundo 242, aberto, na frente da viga;Base e tampo (caixa de 882 + tamponamento de 18 = 900);2;846;242;18 branco;1× comp.
+P67;Maleiro A1 (900) · fundo 242, aberto, na frente da viga;Fundo;1;878;406;6 branco;—
+P68;Maleiro A1 (900) · fundo 242, aberto, na frente da viga;Tamponamento da lateral aparente (lado da porta) · PEÇA EM L igual à lateral: recorte 90 (fundo) × 235 (altura) no canto de cima/trás, feito pela Corte Cloud · colado/parafusado por dentro, sem parafuso aparente · fita na frente e embaixo;1;410;333;18 branco;1× comp. + 1× larg.
+P69;Maleiro A2 (830) · fundo 242, aberto, na frente da viga;Lateral;2;410;242;18 branco;1× comp.
+P70;Maleiro A2 (830) · fundo 242, aberto, na frente da viga;Base e tampo;2;794;242;18 branco;1× comp.
+P71;Maleiro A2 (830) · fundo 242, aberto, na frente da viga;Fundo;1;826;406;6 branco;—
+P72;Rodabase;Parede B · frente de acabamento (70, até o chão, recuada 30);1;2610;70;18 branco;1× comp.
+P73;Rodabase;Parede B · fundo (60, sobre as sapatas);1;2610;60;18 branco;—
+P74;Rodabase;Parede B · travessas (60, sobre as sapatas);4;466;60;18 branco;—
+P75;Rodabase;Parede A · frente de acabamento sob a coluna de sapatos + coluna da penteadeira (70, até o chão, recuada 30);1;1180;70;18 branco;1× comp.
+P76;Rodabase;Parede A · fundo (60, sobre as sapatas);1;1180;60;18 branco;—
+P77;Rodabase;Parede A · travessas (60, sobre as sapatas);3;266;60;18 branco;—
+P78;Rodateto;Faixa sobre os maleiros do lado B (recortar no local);1;2610;60;18 branco;1× comp.
+P79;Rodateto;Faixa sobre os maleiros do lado A (recortar no local);1;1730;60;18 branco;1× comp.

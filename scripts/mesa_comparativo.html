@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesa do office · comparar tampos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#302b24;background:#f6f3ec;font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px clamp(14px,3vw,40px) 44px}h1{font-weight:600;letter-spacing:-.04em;line-height:1.12;font-size:clamp(27px,4vw,46px);margin:8px 0}h2{font-size:1.2rem}p{margin:6px 0 14px}a{color:#625039}#view{width:100%;height:clamp(300px,53vh,600px);display:block;touch-action:none;border:1px solid #cec4b5;background:#e8e3d9;border-radius:7px}:root{--scene:#e8e3d9}.controls,.sizes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.sizes a,button{display:inline-block;padding:7px 13px;border:1px solid #a99e8f;background:#fffdf8;border-radius:4px;color:#302b24;font:inherit;text-decoration:none;cursor:pointer}.sizes a[aria-current="true"]{background:#335348;color:white}.controls label{display:flex;align-items:center;gap:6px}.meta{font-variant-numeric:tabular-nums;font-weight:600}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #178676}small{color:#655c52}nav{margin-top:20px}
+</style></head><body><main>
+<h1>Tampos de 1,80 e 2,00 m</h1>
+<p>Parede de 3,00 m · mesa centralizada · abertura horizontal anunciada dos pés de 1,55 m.</p>
+<div class="sizes" aria-label="Largura do tampo"><a id="curto" href="?tampo=1800">1,80 m</a><a id="longo" href="?tampo=2000">2,00 m</a></div>
+<label>Hipótese para os 155 cm do anúncio
+<select id="referencia"><option value="interno">Vão livre entre os pés</option><option value="eixos">Centro a centro</option><option value="externo">De fora a fora</option></select></label>
+<p class="meta" id="medidas"></p>
+<canvas id="view" aria-label="Estudo da mesa, armários e base elétrica em 3D"></canvas><p id="aviso-3d" hidden role="status"></p>
+<div class="controls"><button id="abrir">Abrir gavetas</button><button id="portas" aria-pressed="false">Abrir portas dos armários</button><button id="tecnica" aria-pressed="false">Corte lateral dos pés</button><button data-vista="frente">Frente</button><button data-vista="perspectiva">Perspectiva</button><label>Altura simulada <input type="range" id="altura" min="700" max="950" step="1" value="700"><output id="altura-v">700 mm</output></label></div>
+<small>Arraste para girar. O controle de altura ilustra a passagem do tampo pelo armário. O curso real depende da base do anúncio.</small>
+<h2>Como o tampo encaixa nos armários</h2>
+<p id="encaixe"></p><p>As prateleiras têm 19,2 cm de largura. Uma porta com puxador passante cobre cada conjunto de prateleiras e pé. O vão da cadeira é medido entre as duas laterais de MDF, com as portas fechadas.</p>
+<h2>O que a medida do anúncio permite calcular</h2>
+<p>Para comparar as hipóteses, o desenho reserva 8 cm de largura para cada pé, 2 cm de folga do lado da cadeira e 1,8 cm para a lateral do armário. A lateral acompanha a posição do pé para aproveitar a largura livre. A base real, incluindo o motor e as fixações das dobradiças, pode exigir outro espaço.</p>
+<p>Os 70 cm de altura são a referência de projeto. A Papago das imagens começa a 72 cm sem tampo e chegaria a 73,8 cm com MDF de 18 mm. O encaixe vertical e o tamanho de tampo aceito dependem da base escolhida.</p>
+<nav><a href="Mesa - montagem interativa.html">Montagem peça por peça da revisão anterior M</a></nav>
+</main><script src="viewer/three.min.js"></script><script src="viewer/OrbitControls.js"></script><script>
+const DATA=/*DATA*/null;
+const params = new URLSearchParams(location.search);
+const largura = params.get("tampo")==="2000"?2000:1800;
+const G=DATA.geo;
+const referencia = document.getElementById("referencia");
+referencia.value = ["externo","eixos"].includes(params.get("medida")) ? params.get("medida") : "interno";
+const pe = 80, folga = 20, abertura = 1550;
+const ateFaceExterna = { interno: 2 * pe, eixos: pe, externo: 0 };
+G.largura_base = abertura + ateFaceExterna[referencia.value];
+G.largura_sapata = pe;
+const limiteInternoPe = (3000 - G.largura_base) / 2 + pe;
+const conjuntoLateral = limiteInternoPe + folga + G.esp;
+const vaoCadeira = 3000 - 2 * conjuntoLateral;
+G.inicio_tampo=(3000-largura)/2;
+G.armario.ala_fixa=G.inicio_tampo-400-5;
+G.armario.tecnico = conjuntoLateral - 400 - G.armario.nicho - 2 * G.esp;
+G.armario.porta_fim=G.armario.nicho+G.esp+G.armario.tecnico+G.esp-3;
+G.armario.topo_prateleiras=664;
+G.armario.recuo_tampa=40;
+document.getElementById(largura===1800?"curto":"longo").setAttribute("aria-current","true");
+for (const link of document.querySelectorAll(".sizes a")) link.href += "&medida=" + referencia.value;
+referencia.onchange = () => {
+  params.set("medida", referencia.value);
+  location.search = params.toString();
+};
+const cm = mm => (mm / 10).toLocaleString("pt-BR") + " cm";
+document.getElementById("medidas").textContent = "Vão da cadeira de " + cm(vaoCadeira) + " · cada lado ocupa " + cm(conjuntoLateral) + " (gaveteiro de 40 cm + armário de " + cm(conjuntoLateral - 400) + ")";
+document.getElementById("encaixe").textContent="Na revisão M, as alas fixas deixam 1780 mm entre si. Nesta alternativa, cada ala termina "+((largura+10-1780)/2)+" mm antes e o vão passa a "+(largura+10)+" mm, incluindo 5 mm de estudo de cada lado. O topo do tampo, os gaveteiros e as alas fixas ficam alinhados a 700 mm.";
+/*GEOMETRIA*/
+/*VISTA*/
+</script></body></html>
