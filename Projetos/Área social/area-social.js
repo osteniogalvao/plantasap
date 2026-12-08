@@ -12,11 +12,14 @@ window.construirSalaLavabo=function({scene,group,box,round,mat,wood,metal,plaste
   box(trim,wallOuter-.10,0,openingZ+roughWidth-frame,.10,roughHeight,frame,wood);
   box(trim,wallOuter-.10,roughHeight-frame,openingZ+frame,.10,frame,roughWidth-2*frame,wood);
   box(trim,wallOuter,roughHeight,openingZ,.018,panelCeiling-roughHeight,roughWidth,wood);
-  const pivotX=panelFace-.024, pivotZ=upper-.040;
+  // R02, folhas 2 e 13: vista da sala, eixo à direita (junto ao corredor),
+  // pega à esquerda e abertura para dentro do lavabo, em direção a -X.
+  const pivotX=panelFace-.028, pivotZ=lower+.040;
+  const swingTurn=THREE.MathUtils.degToRad(-85);
   const swing=group(trim,pivotX,0,pivotZ);
   swing.name='Porta pivotante do lavabo';
   box(swing,panelFace-.042-pivotX,leafBottom,lower-pivotZ,.042,leafTop-leafBottom,upper-lower,wood);
-  box(swing,panelFace-pivotX,.85,lower-pivotZ+.035,.001,.22,.012,dark);
+  box(swing,panelFace-pivotX,.85,upper-pivotZ-.035-.012,.001,.22,.012,dark);
   // Móveis internos no lado oposto à entrada, com o eixo local X ao longo da bancada.
   const bathWidth=1.44;
   const fixtures=group(bath,-2.26,0,1.54); fixtures.rotation.y=Math.PI/2;
@@ -99,14 +102,14 @@ window.construirSalaLavabo=function({scene,group,box,round,mat,wood,metal,plaste
     });
     resolve();
   },reject));
-  return {room,swing,cutaway,ready,sofa};
+  return {room,swing,swingTurn,cutaway,ready,sofa};
 };
 
 window.criarAreaSocial=function(modelo){
   const {camera,controls,views,leftBackdrop,invalidate}=modelo;
   const el=id=>document.getElementById(id);
   const source=JSON.parse(el('sala-asset').textContent);
-  const {room,swing,cutaway,ready,sofa}=window.construirSalaLavabo({...modelo,source});
+  const {room,swing,swingTurn,cutaway,ready,sofa}=window.construirSalaLavabo({...modelo,source});
   let activeView='social';
   ready.then(()=>{
     cutaway(activeView==='lavabo'); el('loading').hidden=true; invalidate();
@@ -126,7 +129,7 @@ window.criarAreaSocial=function(modelo){
   const pivotInput=el('pivot');
   pivotInput.oninput=()=>{
     const value=Number(pivotInput.value);
-    swing.rotation.y=value*Math.PI/180;
+    swing.rotation.y=swingTurn*value/Number(pivotInput.max);
     el('pivot-value').textContent=value+'°';
     invalidate();
   };

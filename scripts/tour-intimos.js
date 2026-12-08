@@ -96,25 +96,55 @@ function montarIntimos(id, b) {
     }
   }
   function estanteStenio() {
-    const p=group(left+.16,0,-.10,Math.PI/2);
-    for(let i=0;i<6;i++)
-      cab("Estante · armário "+(i+1),- .875+i*.35,.08,0,.349,.495,.282,{doors:1,shelves:1,mat:wood,parent:p});
-    for(const [i,x,w] of [[1,-.875,.347],[2,0,1.397],[3,.875,.347]])
-      drawer("Estante · gaveta "+i,x,.582,.008,w,.147,.25,wood,p);
-    slab(p,0,.74,0,2.10,.3);
-    shell("Estante",p,0,.75,-.021,2.10,1.70,.25,wood);
-    for (const x of [-.35,.35]) box("Montante",x,1.60,-.021,.018,1.67,.244,wood,p);
-    for(let col=0;col<3;col++) for(let k=1;k<=4;k++) {
-      if(col===1 && k===1) continue;
-      const x=(col-1)*.69, y=.75+.33*k;
-      slab(p,x,y,-.02,.665,.244);
-      if((k+col)%2===1) books(p,x-.21,y+.009,-.012,4+(k%2));
+    // ZC1. Origem na quina da bancada voltada à porta, olhando de frente.
+    // U cresce até a parede da janela; profundidades medidas a partir da alvenaria.
+    const p=group(.60,0,b.d/2,Math.PI);
+    p.name="Estante ZC1 · parede oposta à mesa";
+    function board(name,u,height,depth,w,h,d,finish=wood,parent=p){
+      return box(name,u+w/2,height+h/2,depth+d/2,w,h,d,finish,parent);
     }
-    box("Fundo da coluna lateral",-1.16,1.225,-.135,.20,2.45,.018,wood,p);
-    for(let i=0;i<8;i++) slab(p,-1.16,.03+i*.342,-.03,.20,.232);
+    for(const u of [0,2.082]){
+      board("Lateral inferior",u,0,0,.018,.732,.282);
+      board("Lateral superior",u,.750,0,.018,1.70,.250);
+    }
+    board("Base dos seis armários",.018,.080,0,2.064,.018,.282);
+    board("Rodapé",.018,0,.232,2.064,.080,.018);
+    board("Fundo dos armários",.018,.098,0,2.064,.634,.006);
+    board("Separação entre armários e gavetas",.018,.564,.006,2.064,.018,.276);
+    board("Tampo da bancada",0,.732,0,2.10,.018,.30);
+    for(let i=0;i<6;i++){
+      const u=i*.350, interior=i===0?.018:u+.009;
+      board("Prateleira interna "+(i+1),interior,.330,.006,i===0||i===5?.323:.332,.018,.264);
+      if(i<5)board("Divisória dos armários",u+.341,.098,.006,.018,.466,.276);
+      door("Estante · porta "+(i+1),u+.175,.083,.300,.347,.497,wood,i%2?"right":"left",p);
+    }
+    for(const u of [.341,1.741])board("Suporte entre gavetas",u,.582,.006,.018,.150,.276);
+    for(const [i,[u,w,boxU,boxW]] of [[.0015,.347,.031,.297],[.3515,1.397,.372,1.356],[1.7515,.347,1.772,.297]].entries()){
+      const tray=group(0,0,0,0,p), deepBottom=i===1?.015:.006, h=.107-deepBottom;
+      board("Frente da gaveta "+(i+1),u,.583,.282,w,.147,.018,wood,tray);
+      board("Fundo da gaveta",boxU,.590,.024,boxW,deepBottom,.250,white,tray);
+      for(const delta of [0,boxW-.015])board("Lateral da caixa",boxU+delta,.590+deepBottom,.024,.015,h,.250,white,tray);
+      for(const depth of [.024,.259])board("Travessa da caixa",boxU+.015,.590+deepBottom,depth,boxW-.030,h,.015,white,tray);
+      b.action("Estante · gaveta "+(i+1),tray,"position","z",0,.2);
+    }
+    board("Fundo dos nichos",.018,.750,0,2.064,1.682,.006);
+    board("Tampo superior",.018,2.432,0,2.064,.018,.250);
+    board("Arremate ao teto",0,2.450,.200,2.10,.030,.050);
+    for(const u of [.682,1.400])board("Montante da estante",u,.750,.006,.018,1.682,.244);
+    const levels=[1.091,1.450,1.777,2.104];
+    for(const [col,[u,w]] of [[.018,.664],[.700,.700],[1.418,.664]].entries()){
+      for(const [k,level] of levels.entries()){
+        if(col===1&&k===0)continue; // nicho central livre de 700 × 700
+        board("Prateleira coluna "+(col+1)+" · nível "+(k+1),u,level,.006,w,.018,.244);
+        if((col+k)%3===1)books(p,u+.075,level+.018,.128,4);
+      }
+    }
+    board("Painel de fundo da coluna aberta",-.200,0,0,.200,2.450,.018);
+    for(const level of [0,.350,.700,1.050,1.400,1.750,2.100,2.432])
+      board("Prateleira da coluna aberta",-.200,level,.018,.200,.018,.232);
   }
   function deskStenio() {
-    const p=group(0,0,back);
+    const p=group(0,0,-b.d/2);
     // 1,80 m de tampo e 1,55 m livres entre pés no comparativo de 07/12.
     for(const s of [-1,1]) {
       const side=s<0?"esquerdo":"direito", x=s*1.30, a=s*.9185;
@@ -140,7 +170,7 @@ function montarIntimos(id, b) {
     box("Tampo elétrico · 180 × 69,5 cm",0,.691,.351,1.80,.018,.695,wood,p);
     monitor(p,0,.70,.30); seat(p,0,1.10);
     estanteStenio();
-    const sofa=group(right-.38,0,.66,-Math.PI/2);
+    const sofa=group(1.50-.38,0,-.07,-Math.PI/2);
     box("Sofá · base",0,.19,0,1.45,.26,.66,"beige",sofa);
     for(const s of [-1,1]) soft("Almofada",sofa,s*.34,.384,.045,.71,.20,.57,"linen");
     soft("Encosto",sofa,0,.60,-.21,1.43,.54,.21,"fabric");

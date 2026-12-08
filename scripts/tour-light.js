@@ -119,7 +119,7 @@ function createTourLighting(scene,renderer){
     companion.position.set(secondary[0],ceiling-.16,secondary[1]);
     down.target.position.set(target[0],.67,target[1]);
     down.angle=shared&&!['lavabo','lavanderia'].includes(id)?1.04:.89;
-    const sourceX=id==='office-stenio'?.28:-.96,sourceZ=id==='office-stenio'?.98:.48;
+    const sourceX=-.96,sourceZ=id==='office-stenio'?0:.48;
     const focal=shared?[target[0],target[1]]:center;
     sun.target.position.set(focal[0],.85,focal[1]);
     sun.position.copy(sun.target.position).add(new THREE.Vector3(sourceX*6.8,3.6,sourceZ*6.8));

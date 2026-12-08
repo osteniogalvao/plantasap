@@ -72,7 +72,7 @@ def living_room():
 def main():
     from html import escape
     template = (SOCIAL / "area-social.template.html").read_text("utf-8")
-    kitchen = (KITCHEN / "cozinha-jantar.js").read_text("utf-8")
+    kitchen = "\n".join((KITCHEN / file).read_text("utf-8") for file in ("eletros-midea.js", "cozinha-jantar.js"))
     pdf = PROJECTS / "Arquitetura" / "ACS - MARCENARIA R02.pdf"
     with fitz.open(pdf) as doc:
         sheet = doc[23].get_pixmap(matrix=fitz.Matrix(1.25, 1.25))

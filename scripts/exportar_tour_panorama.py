@@ -36,6 +36,11 @@ def exporter():
 EXPORT = """async () => {
     const out = new THREE.Scene(), materialNames = new Map();
     for(const [k,m] of Object.entries(tourMaterials))materialNames.set(m,k);
+    if(typeof acabamentosMidea!=='undefined'){
+        for(const [nome,material] of acabamentosMidea){
+            materialNames.set(material,'Midea '+nome);
+        }
+    }
     const converted = new Map();
     function clean(m){
         if(converted.has(m))return converted.get(m);
@@ -94,6 +99,11 @@ def main():
             model = "social" if key in SOCIAL else key
             if model in models:
                 continue
+            if model == "social":
+                page.wait_for_function(
+                    "acabamentosMidea.size === 4 && [...acabamentosMidea.values()]"
+                    ".every(m=>m.map?.image?.complete && m.map.image.naturalWidth>0)"
+                )
             blob = page.evaluate("exportStage()")
             path = CACHE / (model + ".glb")
             path.write_bytes(base64.b64decode(blob))

@@ -4,6 +4,12 @@ Fotos de obra recebidas em 07/12/2026. As inscrições abaixo são leituras prov
 
 ## Cotas informadas pelo Stenio em 07/12/2026
 
+### Eletrodomésticos da cozinha · referência visual de 07/12
+
+[Ver os quatro eletros instalados no tour](<../../../Cozinha e jantar/Eletros Midea no tour.jpg>)
+
+Fotos dos quatro aparelhos Midea enviadas por Stenio. A geladeira side by side é inox, com dispenser e visor na folha esquerda. A lava-louças de 16 serviços tem frente inox e faixa de comando preta superior. Na torre, o micro-ondas preto tem teclado na direita e abre para a esquerda. O forno preto abaixo tem dois seletores e abertura para baixo. As frentes do tour usam as fotos fornecidas. As medidas representadas seguem os vãos do estudo. Conferir código de modelo, dimensões de instalação e ventilação nas fichas dos aparelhos antes do corte.
+
 Na implantação revista pelo Stenio, a cristaleira de 94 cm começa no fim do vão da porta, seguida pelos 120 cm do café. O dente marca o início da parede da torre quente, com 135 cm. Na face nominal, são 214 cm até o dente e 349 cm até o fim da parede. A frente contínua do estudo usa juntas de portas dentro dos módulos. [Planta cotada](<../../../Cozinha e jantar/Planta de implantação.svg>) · [Conjunto em 3D](<../../../Cozinha e jantar/Cristaleira, café e torre - 3D.html#conjunto>)
 
 Pés-direitos medidos **a partir do chão**. O rodabase está incluído na altura disponível para cada conjunto.

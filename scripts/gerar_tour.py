@@ -12,6 +12,8 @@ def main():
         # A folha 27 tem a planta completa e apenas quatro chamadas de marcenaria.
         clip = fitz.Rect(83, 123, 814, 541) / fitz.Matrix(1.15, 1.15)
         plan = doc[26].get_pixmap(matrix=fitz.Matrix(2.4, 2.4), clip=clip)
+    with fitz.open(PROJECTS / "Arquitetura" / "Final 01 - planta cotada.pdf") as doc:
+        measured = doc[0].get_pixmap(matrix=fitz.Matrix(2.6, 2.6))
     panoramas = {}
     for day in sorted((PROJECTS / "Panoramas").glob("*-dia.jpg")):
         room = day.name.removesuffix("-dia.jpg")
@@ -23,6 +25,7 @@ def main():
         "PANORAMAS": json.dumps(panoramas, separators=(",", ":")),
         "BERLIN": berlin_texture(),
         "PLAN": "data:image/png;base64," + encoded(plan.tobytes("png")),
+        "COTAS": "data:image/png;base64," + encoded(measured.tobytes("png")),
         "SALA": json.dumps(living_room()),
         "WOOD": "data:image/jpeg;base64," + encoded((VIEWER / "Carvalho Brun - Duratex.jpg").read_bytes()),
     }
@@ -33,6 +36,7 @@ def main():
                "BUILDER": scripts / "tour-builder.js", "TOUR": scripts / "tour-view.js",
                "LIGHT": scripts / "tour-light.js", "PANOVIEW": scripts / "tour-panorama.js"}
     parts.update({name: path.read_text("utf-8") for name, path in sources.items()})
+    parts["KITCHEN"] = (KITCHEN / "eletros-midea.js").read_text("utf-8") + "\n" + parts["KITCHEN"]
     html = re.sub(r"@@([A-Z]+)@@", lambda m: parts[m[1]], (scripts / "tour.template.html").read_text("utf-8"))
     target = PROJECTS / "Apartamento 161 - Tour 360.html"
     target.write_text(html, encoding="utf-8")

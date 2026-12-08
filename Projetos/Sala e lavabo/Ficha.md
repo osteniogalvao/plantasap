@@ -8,6 +8,14 @@
 
 Stenio indicou que a altura bruta de 215 cm provavelmente pertence à entrada pivotante do lavabo. No estudo integrado, folha e batente ocupam esse mesmo vão. O batente superior simulado tem 2 cm de espessura. Com 4 mm de folga no topo e 1 cm ao piso, a folha fica com 211,6 cm de altura. Confirmar as medidas e o gabarito do pivô antes do corte.
 
+### Giro do lavabo e implantação do estar · conferência de 07/12/2026
+
+Vendo a porta **pela sala**, o pivô fica **à direita, junto ao corredor**, e a pega fica **à esquerda, junto ao trecho fixo do painel**. A folha entra no lavabo e abre junto à parede que o separa do corredor. A planta mostra o arco e a Vista B mostra a pega. A foto da obra registra o vão ainda sem a folha. O modelo simula 85° de giro, com eixo a 40 mm da borda da folha e 28 mm atrás da face aparente. Essas duas cotas do eixo dependem da ferragem escolhida. [Planta R02, folha 2](<../Arquitetura/ACS - MARCENARIA R02.pdf#page=2>) · [Vista B, folha 13](<../Arquitetura/ACS - MARCENARIA R02.pdf#page=13>) · [Foto do vão em obra](<../Arquitetura/Levantamentos/Parede do café e lavabo/Foto 3.png>)
+
+A planta do edifício identifica **4,24 m na parede atrás do sofá** até o chanfro da entrada. A porta social PM-01 mede 82 × 210 cm e abre para o estar. Do lado do jantar, o pano de parede mede 4,85 m entre a parede de fundo da cozinha e o chanfro. O tour usa a parede de 4,24 m e a entrada inclinada a 45°, com um retorno de 63 cm junto ao jantar. O sofá de 3,00 m permanece centrado no trecho de TV de 3,50 m indicado por Stenio. [Planta cotada do edifício, apartamento Final 01](<../Arquitetura/Final 01 - planta cotada.pdf>)
+
+A posição da mesa de jantar e da ilha segue a distribuição da folha 2. A planta do edifício antecede a alteração da cristaleira, do café e da torre. Os afastamentos das cadeiras, a profundidade do sofá, a dimensão atual do vão da sacada e a profundidade do patamar junto à entrada são aproximações para o tour. Entre a cozinha e o chanfro, o modelo reserva cerca de 5,0 m, aproximadamente 15 a 18 cm a mais que os 4,85 m cotados na planta tipo conforme a face de referência. Conferir essa distância na obra para posicionar definitivamente o conjunto da pia e a ilha.
+
 **Piso da sala.** Porcelanato Ceusa Berlin Bege retificado, 90 × 90 cm, caixa de 1,62 m², conforme identificação e imagens enviadas pelo Stenio em 07/12/2026. A [comparação de acabamentos](Sala%20e%20pain%C3%A9is%20-%20Carvalho%20Brun%20e%20Nogueira%20Bourbon.png) e o [modelo giratório](Sala%20e%20pain%C3%A9is%20-%20comparar%20MDF%20em%203D.html) mostram este piso com Carvalho Brun e Nogueira Bourbon.
 
 **Etapa: estudo preliminar.** A revisão de 4 de dezembro de 2026 ajustou a altura do rack à lareira existente. A porta de correr tem um detalhamento próprio de 1º de dezembro que diverge da folha geral. A primeira decisão é confirmar qual porta entra no orçamento.

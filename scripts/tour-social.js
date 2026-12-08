@@ -19,7 +19,7 @@ function montarSocial(b) {
     return b.action(name, object, property, axis, closed, open);
   }
   action('jantar','Corredor · porta de correr',modelo.leaf,'position','x',-.94,-.04);
-  action('lavabo','Lavabo · porta pivotante',sala.swing,'rotation','y',0,85*Math.PI/180);
+  action('lavabo','Lavabo · porta pivotante',sala.swing,'rotation','y',0,sala.swingTurn);
 
   // Planta R02, p. 2. Móveis soltos e tecidos são aproximações para ambientação.
   const {group,mat,wood,round} = modelo;

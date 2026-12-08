@@ -94,12 +94,9 @@ function montarServico(id, b) {
       const w=lado===-1?.387:.50;
       const p=b.group(fridgeX+lado*.445,.028,z+.325);
       box('Porta inox',-lado*w/2,.907,0,w,1.814,.03,'metal',p);
-      box('Puxador da geladeira',-lado*(w-.033),1.09,.035,.018,.45,.036,'dark',p);
-      if(lado===-1) {
-        box('Dispenser',w/2,1.10,.018,.205,.275,.014,'dark',p);
-        box('Bandeja',w/2,.974,.037,.19,.012,.054,'metal',p);
-      }
-      b.action('Geladeira · '+(lado===-1?'freezer':'refrigerador'),p,'rotation','y',0,lado*1.52);
+      const nome=lado===-1?'freezer':'refrigerador';
+      frenteMidea(p,nome,-lado*w/2,.907,.016,w,1.814);
+      b.action('Geladeira Midea · '+nome,p,'rotation','y',0,lado*1.52);
     }
     carcaca('Lava-louças',dwX,.025,z+.01,.59,.814,.59,'metal');
     for (const y of [.21,.51]){
@@ -108,8 +105,8 @@ function montarServico(id, b) {
     }
     const tampa=b.group(dwX,.06,z+.331);
     box('Porta inox',0,.376,0,.589,.752,.025,'metal',tampa);
-    box('Painel da lava-louças',0,.71,.017,.585,.063,.012,'black',tampa);
-    b.action('Lava-louças · porta',tampa,'rotation','x',0,1.43);
+    frenteMidea(tampa,'lavaLoucas',0,.376,.014,.589,.752);
+    b.action('Lava-louças Midea 16 serviços · porta',tampa,'rotation','x',0,1.43);
   }
 
   function cozinha() {

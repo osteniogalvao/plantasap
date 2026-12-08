@@ -2,6 +2,23 @@
 
 **Orçamento definido pelo Stenio em 07/12/2026.** Teto de R$ 1.000 pela estrutura elétrica completa. Na Shopee, a estrutura de dois motores com abertura de 950–1550 mm para tampos de até 1800 mm apareceu por R$ 934,31 no Pix com cupom. Faltam confirmação da altura mínima sem tampo, do limite de descida e do encaixe dos pés. A VIFIT pesquisada no Mercado Livre anuncia mínima de 710 mm, acima dos 682 mm de apoio do projeto. A base elétrica segue em aberto para compra. [Anúncio na Shopee](https://shopee.com.br/product/1754100018/23399653210) · [VIFIT no Mercado Livre](https://www.mercadolivre.com.br/mesa-de-escritorio-elevatoria-eletrica-71-a-116cm-ajustavel/up/MLBU5750449462)
 
+## Estante e implantação no tour · ZC1
+
+[Ver a estante renderizada a partir da mesa](<Office - estante ZC1 no tour.jpg>) · [Entrar no escritório em 360°](<../Apartamento 161 - Tour 360.html#office-stenio>)
+
+A mesa ocupa a parede de 3,00 m. Em frente a ela, a estante começa junto à parede da janela e ocupa 2,30 m dos 3,35 m da parede de fundo. Vista de frente, a coluna aberta de 20 cm fica à esquerda, do lado da porta. A extremidade direita do corpo encosta na parede da janela. Restam 1,05 m entre a coluna e o canto da porta. [Planta e elevação ZC1](Estante%20e%20implanta%C3%A7%C3%A3o%20-%20prancha%20ZC1.pdf) · [Vista frontal da estante](Estante%20com%20nicho%20central.png)
+
+| Elemento | Medida ou posição |
+|---|---|
+| Corpo da estante | 2,10 m de largura e 2,45 m de altura. Arremate de 3 cm até o teto de 2,48 m. |
+| Base e bancada | 30 cm de profundidade e tampo a 75 cm do piso. Seis portas com prateleiras internas e três gavetas acima, com módulos nominais de 35, 140 e 35 cm. |
+| Parte superior | 25 cm de profundidade. Nicho central livre de 70 × 70 cm acima da bancada. As prateleiras laterais começam a 109,1 cm do piso. As demais faixas começam a 145,0, 177,7 e 210,4 cm. |
+| Coluna terminal | 20 cm de largura e 25 cm de profundidade. Sete nichos abertos para a frente e para o lado da porta. |
+| Janela | Na parede lateral de 3,82 m. Vão de 1,42 m com 1,20 m de parede em cada ponta. O levantamento adotou peitoril de 90 cm e altura de 1,20 m como estimativas. |
+| Acesso | Na parede lateral oposta à janela, no recuo de 35 cm que começa a 2,69 m da parede da mesa. A ZC1 representa um vão de 82 cm e uma folha de 80 cm que gira para dentro, com dobradiças junto à parede da estante. Conferir vão, altura e mão em obra. |
+
+O tour combina a estante ZC1 com o estudo posterior da mesa elétrica de 1,80 m. A planta e a elevação reproduzidas na prancha ZC1 ainda mostram a versão anterior da mesa. Livros e sofá são elementos de ambientação. [Peças da estante e da coluna](Estante%20e%20coluna%20-%20CorteCloud.csv) · [Caderno da arquiteta, folhas 46–49](../Arquitetura/ACS%20-%20MARCENARIA%20R02.pdf#page=46)
+
 ## Estudo de 07/12/2026 com a base anunciada de 1,55 m
 
 [Comparar os tampos de 1,80 m e 2,00 m em 3D](Mesa%20-%20comparativo%20de%20tampos.html)

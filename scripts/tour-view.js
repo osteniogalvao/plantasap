@@ -38,11 +38,7 @@
   function updateCamera(){camera.rotation.set(pitch,yaw,0,'YXZ');camera.updateMatrixWorld()}
   function decorForWalking(b,id){
     if(id==='corredor'){
-      for(const [,x,z] of doorsByRoom.corredor){
-        const side=Math.abs(x)>.4?Math.sign(x):0;
-        if(side)b.box('Guarnição do vão',x-side*.043,2.14,z,.072,.053,.85,'wood');
-      }
-      for(const z of [-.99,0,.99])b.box('Spot do corredor',0,2.459,z,.085,.012,.085,'light');
+      for(const x of [-.99,0,.99])b.box('Spot do corredor',x,2.459,0,.085,.012,.085,'light');
     }
   }
   async function build(key){
@@ -192,7 +188,11 @@
       else if(x>=-.96&&x<=4.96&&z>=-.02&&z<=4.04)dest=x>2.12?'cozinha':'jantar';
       else if(x>=-2.3&&x<-.96&&z>=.04&&z<=1.76)dest='lavabo';
       else return;
-    }else{const [w,d]=tourRooms[id].size;if(Math.abs(x)>w/2-.11||Math.abs(z)>d/2-.11)return}
+    }else{
+      const [w,d]=tourRooms[id].size;
+      const right=id==='office-stenio'&&z>.89?1.85:w/2;
+      if(x < -w/2+.11 || x > right-.11 || Math.abs(z)>d/2-.11)return;
+    }
     if(!blocked(dx,dz)){camera.position.x=x;camera.position.z=z;if(dest!==id)enter(dest,true)}
   }
   function draw(now){
@@ -223,6 +223,13 @@
   $('#renderMode').onclick=()=>{preferPanorama=true;modoRender(true,true)};
   $('#liveMode').onclick=()=>{preferPanorama=false;modoRender(false)};
   $('#reset').onclick=resetEye;$('#mapBtn').onclick=()=>$('#mapDlg').showModal();$('#details').onclick=inspect;
+  $('#zoomPlanta').onclick=function(){
+    const ampliar=this.getAttribute('aria-pressed')==='false';
+    this.setAttribute('aria-pressed',String(ampliar));
+    this.setAttribute('aria-label',ampliar?'Reduzir planta cotada':'Ampliar planta cotada');
+    this.style.width=ampliar?'1900px':'100%';
+    this.style.maxWidth=ampliar?'none':'100%';
+  };
   $('#lightMode').onclick=()=>{night=!night;updateLighting()};
   for(const d of document.querySelectorAll('dialog')){d.querySelector('[data-close]').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
   canvas.onpointerdown=e=>{if(!stage||!e.isPrimary||e.button!==0)return;canvas.focus();drag={x:e.clientX,y:e.clientY,u:e.clientX,v:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)};

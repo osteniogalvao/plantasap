@@ -2,6 +2,10 @@
 
 [Interruptores inteligentes por ambiente e conferência das quantidades](Interruptores%20inteligentes%20-%20distribui%C3%A7%C3%A3o.md) · [Planta original de comandos com os pontos numerados](Interruptores%20por%20ambiente.pdf)
 
+## Implantação usada no tour · 07/12/2026
+
+O apartamento corresponde ao Final 01. O recorte da planta da construtora foi girado para que a varanda gourmet e o trecho de serviço apareçam do mesmo lado que na prancha 27 da R02. O desenho registra 4,24 m na parede atrás do sofá e 3,18 m no trecho de distribuição dos quartos. O corredor atende os dois escritórios pelo mesmo lado, com o banheiro social e a suíte nas extremidades. As paredes da construtora são a referência anterior à reforma. Para o office valem a parede da mesa de 3,00 m e a parede da estante de 3,35 m do levantamento ZC1. [Planta cotada Final 01](<Final 01 - planta cotada.pdf>) · [Planta de marcenaria R02](<ACS - MARCENARIA R02.pdf#page=27>) · [Estante e implantação ZC1](<../Office do Stenio/Estante e implantação - prancha ZC1.pdf>)
+
 ## Pisos por ambiente
 
 Distribuição confirmada pelo Stenio em 07/12/2026 para o projeto e as simulações de MDF.

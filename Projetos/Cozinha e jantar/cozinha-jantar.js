@@ -27,6 +27,32 @@ function adicionarPisoBerlin(parent,x,y,z,w,d,redesenhar){
   }
   return floor;
 }
+// Coordenadas dos quatro cantos da frente nas fotos, em pixels, no sentido horário.
+const facesMidea={
+  forno:['forno',420,317,[[61,9],[358,9],[358,301],[61,301]]],
+  micro:['micro',447,447,[[30,97],[418,97],[418,350],[30,350]]],
+  freezer:['geladeira',667,1200,[[122,55],[353,68],[349,1148],[126,1177]]],
+  refrigerador:['geladeira',667,1200,[[391,70],[633,83],[624,1118],[368,1147]]],
+  lavaLoucas:['lavaLoucas',201,251,[[54,23],[187,37],[187,207],[54,212]]]
+};
+const acabamentosMidea=new Map();
+function frenteMidea(parent,nome,x,y,z,w,h,recorte=[0,0,1,1]){
+  const [foto,iw,ih,c]=facesMidea[nome];
+  if(!acabamentosMidea.has(foto)){
+    const map=new THREE.TextureLoader().load(fotosMidea[foto],()=>window.requestTourDraw?.());
+    map.encoding=THREE.sRGBEncoding;map.anisotropy=4;
+    acabamentosMidea.set(foto,new THREE.MeshStandardMaterial({map,roughness:.46,metalness:.12}));
+  }
+  const geo=new THREE.PlaneGeometry(w,h,8,16),uv=geo.attributes.uv;
+  const [l,t,r,b]=recorte;
+  for(let i=0;i<uv.count;i++){
+    const u=l+(r-l)*uv.getX(i),v=t+(b-t)*(1-uv.getY(i));
+    const coord=j=>(1-v)*((1-u)*c[0][j]+u*c[1][j])+v*((1-u)*c[3][j]+u*c[2][j]);
+    uv.setXY(i,coord(0)/iw,1-coord(1)/ih);
+  }
+  const face=new THREE.Mesh(geo,acabamentosMidea.get(foto));
+  face.position.set(x,y,z);face.name='Midea · '+nome;parent.add(face);return face;
+}
 window.construirMarcenariaJantar=function(scene,{portableSocial=false,tour=false}={}) {
   const mat = (color, options = {}) => new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(), roughness:.66, ...options});
   const wood = mat(0xffffff), inside = mat(0xe2dbca), dark = mat(0x272827), metal = mat(0xa2a7a5, {metalness:.55});
@@ -234,20 +260,30 @@ window.construirMarcenariaJantar=function(scene,{portableSocial=false,tour=false
   vent(.033,.631);
   function appliance(y,w,h,micro) {
     const g = group(tower,(.67-w)/2,y,.647);
-    box(g,0,0,0,w,h,.037,dark);
-    const paneW=micro?w*.73:w-.052;
-    box(g,.026,.031,.037,paneW,h-(micro?.062:.151),.006,blackGlass);
-    if(micro) {
-      box(g,w-.12,h*.67,.038,.077,.04,.005,blackGlass);
-      for(let i=0;i<4;i++) box(g,w-.10,h*.55-i*.033,.044,.039,.004,.002,metal);
-      box(g,w*.73,.073,.051,.014,h-.142,.015,metal);
-    } else {
-      box(g,.04,h-.12,.052,w-.08,.017,.026,metal);
-      for(const x of [.076,w-.076]) {
-        const knob=round(g,x,h-.059,.051,.023,.023,.016,metal); knob.rotation.x=Math.PI/2;
-      }
-      box(g,w/2-.045,h-.075,.038,.09,.033,.006,blackGlass);
+    const nome=micro?'micro':'forno',fundo=micro?.32:.44;
+    const [l,t,r,b]=micro?[.060,.104,.766,.892]:[.002,.218,.998,.998];
+    const dy=h*(1-b),dh=h*(b-t),dw=w*(r-l);
+    box(g,0,0,-fundo,w,h,.012,dark);
+    for(const px of [0,w-.014])box(g,px,0,-fundo,.014,h,fundo,dark);
+    for(const py of [dy,dy+dh-.011])box(g,w*l,py,-fundo,dw,.011,fundo,dark);
+    if(micro)round(g,w*.42,dy+.015,-fundo*.47,.128,.128,.009,blackGlass);
+    else for(const py of [.17,.31]){
+      for(let i=0;i<12;i++)box(g,.04+i*(w-.08)/11,py,-fundo+.03,.004,.004,fundo-.07,metal);
+      box(g,.035,py,-.045,w-.07,.006,.006,metal);
     }
+    function moldura(x0,y0,x1,y1){
+      const fw=w*(x1-x0),fh=h*(y1-y0);
+      if(fw<.002||fh<.002)return;
+      box(g,w*x0,h*(1-y1),0,fw,fh,.037,dark);
+      frenteMidea(g,nome,w*(x0+x1)/2,h*(1-(y0+y1)/2),.038,fw,fh,[x0,y0,x1,y1]);
+    }
+    moldura(0,0,1,t);moldura(0,b,1,1);moldura(0,t,l,b);moldura(r,t,1,b);
+    const porta=group(g,w*l,dy,.014);
+    box(porta,0,0,0,dw,dh,.023,dark);
+    frenteMidea(porta,nome,dw/2,dh/2,.024,dw,dh,[l,t,r,b]);
+    if(micro)box(porta,dw*.882,dh*.16,.024,dw*.047,dh*.69,.021,dark);
+    else box(porta,dw*.078,dh*.93,.027,dw*.844,.013,.037,metal);
+    joints.push({name:(micro?'Micro-ondas':'Forno')+' Midea · porta',obj:porta,axis:micro?'y':'x',turn:micro?-1.55:1.49});
   }
   appliance(.5975,.595,.595,false); box(tower,.003,1.20,.662,.664,.06,.018);
   appliance(1.261,.594,.388,true);

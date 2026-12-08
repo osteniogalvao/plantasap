@@ -79,7 +79,9 @@ def surface_details():
             coords = nt.nodes.new("ShaderNodeTexCoord")
             grain = nt.nodes.new("ShaderNodeTexNoise")
             nt.links.new(coords.outputs["Object"], grain.inputs[0])
-            grain.inputs["Scale"].default_value = 670 if mat.name.startswith("shirt") else 470
+            grain.inputs["Scale"].default_value = (
+                670 if mat.name.startswith("shirt") else 470
+            )
             grain.inputs["Detail"].default_value = 1.5
             bump = nt.nodes.new("ShaderNodeBump")
             bump.inputs["Strength"].default_value = 0.14
@@ -184,28 +186,45 @@ def lights(scene, room, day):
             "closet": (1.6, 2.63),
             "suite": (3.54, 3.95),
             "sacada": (2.76, 0.96),
-            "office-stenio": (3, 3.7),
+            "office-stenio": (3, 3.82),
             "office-carol": (3.24, 3.34),
             "banho-suite": (1.6, 2.54),
             "banho-social": (1.46, 2.38),
-            "corredor": (1.2, 3.25),
+            "corredor": (3.18, 0.98),
         }
         w, d = dims[room]
-        key_x = 0 if room == "closet" else -0.18 * w
-        area(
-            "Luz difusa do ambiente",
-            (key_x, 2.30, d * 0.32),
-            (0, 0.7, -d * 0.28),
-            w * d * (7.0 if day else 0.42),
-            white if day else neutral,
-            0.66 * w,
-            0.32 * d,
+        if room == "office-stenio":
+            # Janela da ZC1 na parede oeste, entre o peitoril a 0,90 e a verga a 2,10 m.
+            area(
+                "Luz da janela oeste",
+                (-1.475, 1.50, 0),
+                (1.18, 1.02, 0.05),
+                128 if day else 2.5,
+                white if day else (0.22, 0.38, 1),
+                1.37,
+                1.16,
+            )
+        else:
+            key_x = 0 if room == "closet" else -0.18 * w
+            area(
+                "Luz difusa do ambiente",
+                (key_x, 2.30, d * 0.32),
+                (0, 0.7, -d * 0.28),
+                w * d * (7.0 if day else 0.42),
+                white if day else neutral,
+                0.66 * w,
+                0.32 * d,
+            )
+        downlights = (
+            ((-0.80, 0), (0.80, 0))
+            if room == "corredor"
+            else ((0, -d * 0.26), (0, d * 0.24))
         )
-        for z in [-d * 0.26, d * 0.24]:
+        for x, z in downlights:
             area(
                 "Luz de teto",
-                (0, 2.425, z),
-                (-0.20 * w, 0.65, z),
+                (x, 2.425, z),
+                (x if room == "corredor" else -0.20 * w, 0.65, z),
                 w * d * (1.5 if day else 2.2),
                 neutral if day else warm,
                 0.28 if day else 0.14,
@@ -220,9 +239,16 @@ def lights(scene, room, day):
                 0.72,
                 0.018,
             )
-            for z, length in [(-.985,.64),(-.165,1.),(.82,.97)]:
-                area("LED sob o varão",(-.505,1.919,z),(-.59,1.25,z),
-                     1.8 if day else 4.1,(1,.70,.41),length-.05,.012)
+            for z, length in [(-0.985, 0.64), (-0.165, 1.0), (0.82, 0.97)]:
+                area(
+                    "LED sob o varão",
+                    (-0.505, 1.919, z),
+                    (-0.59, 1.25, z),
+                    1.8 if day else 4.1,
+                    (1, 0.70, 0.41),
+                    length - 0.05,
+                    0.012,
+                )
     for mat in bpy.data.materials:
         node = principled(mat)
         if not node:
