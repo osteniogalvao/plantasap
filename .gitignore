@@ -1,3 +1,5 @@
 ﻿.tmp.driveupload/
 Thumbs.db
 desktop.ini
+__pycache__/
+*.pyc
